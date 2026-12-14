@@ -1,0 +1,3889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Cuaderno Inteligente de Clases — Rubén Sbarsky</title>
+  <style>
+    /* ==========================================================================
+       SISTEMA DE DISEÑO — MOBILE FIRST (REFERENCIA: SAMSUNG GALAXY A02s 360px)
+       Sin dependencias externas ni CDN. Tipografía nativa de alta legibilidad.
+       ========================================================================== */
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #eef2f7;
+      --border: #dce3ec;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --text-soft: #6b7280;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #dbeafe;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --header-h: 58px;
+      --nav-h: 64px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273449;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.18);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.18);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.18);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Contenedor principal centrado para tablet/PC pero 100% fluido en móvil */
+    .app-shell {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       CABECERA FIJA SUPERIOR
+       ========================================================================== */
+    .app-header {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 680px;
+      height: var(--header-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       BARRA FLOTANTE DE GRABACIÓN ACTIVA (SIEMPRE VISIBLE AL GRABAR)
+       ========================================================================== */
+    .live-rec-bar {
+      position: fixed;
+      top: var(--header-h);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 680px;
+      background: var(--danger);
+      color: #ffffff;
+      padding: 8px 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 39;
+      box-shadow: var(--shadow-md);
+    }
+
+    .live-rec-bar.paused {
+      background: var(--warning);
+    }
+
+    .live-rec-bar.visible {
+      display: flex;
+    }
+
+    .live-rec-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .rec-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      flex-shrink: 0;
+      animation: pulseDot 1.2s infinite;
+    }
+
+    .live-rec-bar.paused .rec-dot {
+      animation: none;
+      opacity: 0.7;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .live-rec-text {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .live-rec-time {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      flex-shrink: 0;
+    }
+
+    .live-rec-mini-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       CONTENIDO PRINCIPAL Y SECCIONES
+       ========================================================================== */
+    .app-main {
+      flex: 1;
+      padding: calc(var(--header-h) + 14px) 12px calc(var(--nav-h) + 24px);
+      transition: padding-top 0.15s ease;
+    }
+
+    body.has-live-rec .app-main {
+      padding-top: calc(var(--header-h) + 58px);
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.16s ease-out;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    /* ==========================================================================
+       TARJETAS, BOTONES, INPUTS Y COMPONENTES REUTILIZABLES
+       ========================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 3px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-block { width: 100%; }
+    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 13px; border-radius: var(--radius-sm); }
+    .btn-lg { min-height: 52px; padding: 12px 18px; font-size: 16px; border-radius: var(--radius-lg); }
+
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn-warning { background: var(--warning); color: #ffffff; }
+    .btn-success { background: var(--success); color: #ffffff; }
+
+    .btn-soft {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-soft-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .btn-soft-primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-row > .btn {
+      flex: 1 1 auto;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    /* Formularios */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .form-textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       SECCIÓN INICIO: ACCIONES RÁPIDAS Y ESTADÍSTICAS
+       ========================================================================== */
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      border: none;
+      padding: 16px;
+    }
+
+    .hero-card .card-meta {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-top: 3px;
+    }
+
+    .quick-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      min-height: 92px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-action-btn.primary {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .quick-action-btn.secondary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .quick-action-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .quick-action-sub {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    /* ==========================================================================
+       GRABADORA DE AUDIO
+       ========================================================================== */
+    .recorder-stage {
+      text-align: center;
+      padding: 20px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 12px;
+    }
+
+    .recorder-timer {
+      font-family: var(--font-mono);
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin: 8px 0;
+      color: var(--text);
+    }
+
+    .recorder-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    .recorder-status.recording {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .recorder-status.paused {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .meter-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin: 14px 0 18px;
+    }
+
+    .meter-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--primary), var(--danger));
+      border-radius: var(--radius-full);
+      transition: width 0.08s linear;
+    }
+
+    .rec-big-btn {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 4px solid var(--danger-soft);
+      background: var(--danger);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .rec-big-btn:active {
+      transform: scale(0.94);
+    }
+
+    .rec-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    /* ==========================================================================
+       EDITOR DE APUNTES
+       ========================================================================== */
+    .note-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+    }
+
+    .tool-btn {
+      min-height: 36px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tool-btn:active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .note-editor-area {
+      min-height: 240px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .note-preview {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      min-height: 200px;
+      word-break: break-word;
+    }
+
+    .note-preview h1 { font-size: 20px; margin: 10px 0 6px; color: var(--primary); }
+    .note-preview h2 { font-size: 17px; margin: 10px 0 6px; }
+    .note-preview ul { padding-left: 20px; margin: 6px 0; }
+    .note-preview .hl-imp {
+      background: var(--warning-soft);
+      color: var(--text);
+      padding: 6px 10px;
+      border-left: 4px solid var(--warning);
+      border-radius: 6px;
+      margin: 6px 0;
+    }
+    .note-preview .hl-obs {
+      background: var(--accent-soft);
+      color: var(--text);
+      padding: 6px 10px;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      margin: 6px 0;
+    }
+
+    .autosave-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--success);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ==========================================================================
+       REPRODUCTOR DE AUDIO INTEGRADO
+       ========================================================================== */
+    .audio-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      margin-top: 8px;
+    }
+
+    .audio-card audio {
+      width: 100%;
+      height: 40px;
+      margin-top: 6px;
+    }
+
+    /* ==========================================================================
+       PESTAÑAS INTERNAS (TABS)
+       ========================================================================== */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-height: 38px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       BARRA DE NAVEGACIÓN INFERIOR (5 ACCESOS PRINCIPALES)
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 680px;
+      height: var(--nav-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      z-index: 40;
+      padding-bottom: env(safe-area-inset-bottom, 0);
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-item.nav-rec {
+      color: var(--danger);
+    }
+
+    .nav-item.nav-rec .nav-rec-pill {
+      width: 44px;
+      height: 30px;
+      border-radius: var(--radius-full);
+      background: var(--danger);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       MODALES, TOASTS, BANNER DE RECUPERACIÓN Y PIE DE CRÉDITOS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.18s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 10px;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: calc(var(--nav-h) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 480px;
+      z-index: 110;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #111827;
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .alert-box {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+    }
+
+    .alert-warning {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--text);
+    }
+
+    .alert-info {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-soft);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 12px;
+    }
+
+    .credits-footer {
+      margin-top: 20px;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .credits-footer strong {
+      color: var(--text);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       IMPRESIÓN / EXPORTACIÓN A PDF LIMPIA
+       ========================================================================== */
+    #print-area {
+      display: none;
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-area, #print-area * { visibility: visible !important; }
+      #print-area {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 16px;
+        background: #ffffff;
+        color: #111827;
+        font-size: 12pt;
+        line-height: 1.5;
+      }
+      #print-area h1 { font-size: 18pt; border-bottom: 2px solid #1e3a8a; padding-bottom: 6px; }
+      #print-area h2 { font-size: 14pt; margin-top: 16px; color: #1e3a8a; }
+      #print-area .print-meta { font-size: 10pt; color: #4b5563; margin-bottom: 12px; }
+      #print-area .print-note { border: 1px solid #d1d5db; padding: 10px; border-radius: 6px; margin-bottom: 12px; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- CABECERA SUPERIOR -->
+    <header class="app-header">
+      <div class="brand" onclick="App.navigate('home')" style="cursor:pointer;">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <line x1="8" y1="7" x2="16" y2="7"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Cuaderno Inteligente</div>
+          <div class="brand-sub" id="header-active-course">Sin curso seleccionado</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="hdr-btn-export" onclick="App.navigate('export')" title="Exportar a NotebookLM" aria-label="Exportar a NotebookLM">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="hdr-btn-settings" onclick="App.navigate('settings')" title="Configuración y Copias" aria-label="Configuración">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- BARRA PERSISTENTE DE GRABACIÓN EN CURSO -->
+    <div id="live-rec-bar" class="live-rec-bar" role="status" aria-live="polite">
+      <div class="live-rec-info" onclick="App.navigate('recorder')">
+        <span class="rec-dot"></span>
+        <span class="live-rec-text" id="live-rec-label">Grabando clase...</span>
+      </div>
+      <span class="live-rec-time" id="live-rec-timer">00:00:00</span>
+      <button class="live-rec-mini-btn" id="live-rec-pause-btn" onclick="Recorder.togglePause()">Pausar</button>
+      <button class="live-rec-mini-btn" onclick="Recorder.stopAndSave()">Guardar</button>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="app-main">
+      <!-- BANNER DE RECUPERACIÓN AUTOMÁTICA SI HUBO CIERRE INESPERADO -->
+      <div id="recovery-banner" class="alert-box alert-warning hidden">
+        <strong>Recuperación disponible:</strong> Se detectó una grabación interrumpida inesperadamente antes de cerrarse el navegador.
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-sm btn-warning" onclick="Recorder.recoverDraft()">Recuperar grabación</button>
+          <button class="btn btn-sm btn-soft" onclick="Recorder.discardDraft()">Descartar</button>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           1. VISTA: INICIO
+           ==================================================================== -->
+      <section id="view-home" class="view active">
+        <div class="card hero-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <div style="font-size:12px; opacity:0.85; font-weight:600;">CUADERNO DIGITAL DE CLASES</div>
+              <h1 style="margin:2px 0 4px; font-size:21px; font-weight:800;">Listo para tu clase</h1>
+            </div>
+            <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff;" id="home-today-date"></span>
+          </div>
+          <div class="form-group" style="margin:10px 0 0;">
+            <label class="form-label" style="color:rgba(255,255,255,0.9);" for="home-course-select">Curso activo actual:</label>
+            <select id="home-course-select" class="form-select" onchange="App.setActiveCourse(this.value)"></select>
+          </div>
+        </div>
+
+        <!-- Accesos rápidos en 1 toque -->
+        <div class="grid-2" style="margin-bottom:12px;">
+          <button class="quick-action-btn primary" onclick="App.quickStartRecording()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+            </svg>
+            <div>
+              <div class="quick-action-title">Grabar clase ahora</div>
+              <div class="quick-action-sub">Inicio en 1 toque</div>
+            </div>
+          </button>
+
+          <button class="quick-action-btn secondary" onclick="NotesUI.newNoteAndOpen()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            <div>
+              <div class="quick-action-title">Nuevo apunte</div>
+              <div class="quick-action-sub">Autoguardado continuo</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Resumen numérico -->
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="stat-box" onclick="App.navigate('courses')" style="cursor:pointer;">
+            <div class="stat-num" id="stat-courses">0</div>
+            <div class="stat-label">Cursos</div>
+          </div>
+          <div class="stat-box" onclick="App.navigate('sessions')" style="cursor:pointer;">
+            <div class="stat-num" id="stat-sessions">0</div>
+            <div class="stat-label">Grabaciones</div>
+          </div>
+          <div class="stat-box" onclick="App.navigate('notes')" style="cursor:pointer;">
+            <div class="stat-num" id="stat-notes">0</div>
+            <div class="stat-label">Apuntes</div>
+          </div>
+        </div>
+
+        <!-- Acceso rápido a NotebookLM -->
+        <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-weight:800; font-size:15px;">Exportar a NotebookLM</div>
+            <div class="card-meta">Prepara TXT, Markdown, PDF y audios por curso</div>
+          </div>
+          <button class="btn btn-sm btn-soft-primary" onclick="App.navigate('export')">Abrir</button>
+        </div>
+
+        <div class="section-header" style="margin-top:16px;">
+          <h2 class="section-title" style="font-size:17px;">Cursos recientes</h2>
+          <button class="btn btn-sm btn-soft" onclick="CoursesUI.openForm()">+ Nuevo curso</button>
+        </div>
+        <div id="home-courses-list"></div>
+
+        <div class="section-header" style="margin-top:16px;">
+          <h2 class="section-title" style="font-size:17px;">Últimas sesiones grabadas</h2>
+          <button class="btn btn-sm btn-soft" onclick="App.navigate('sessions')">Ver todo</button>
+        </div>
+        <div id="home-recent-sessions"></div>
+
+        <!-- Pie de créditos obligatorios -->
+        <footer class="credits-footer">
+          <strong>CRÉDITOS: RUBÉN SBARSKY.</strong><br>
+          FECHA 📆 : 11/12/2026 &nbsp;|&nbsp; HORA 🕰: 07:15:32<br>
+          VALENCIA.
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           2. VISTA: MIS CURSOS
+           ==================================================================== -->
+      <section id="view-courses" class="view">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Mis Cursos</h1>
+            <p class="section-subtitle">Organiza cursos, profesores, adjuntos y material</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="CoursesUI.openForm()">+ Crear</button>
+        </div>
+
+        <div class="form-group">
+          <input type="search" id="courses-search" class="form-input" placeholder="Buscar curso, centro o profesor..." oninput="CoursesUI.render()">
+        </div>
+
+        <div id="courses-list"></div>
+      </section>
+
+      <!-- ====================================================================
+           3. VISTA: GRABADORA
+           ==================================================================== -->
+      <section id="view-recorder" class="view">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Grabadora de Clases</h1>
+            <p class="section-subtitle">Audio persistente guardado localmente</p>
+          </div>
+          <button class="btn btn-sm btn-soft" onclick="App.navigate('notes')">Ir a apuntes</button>
+        </div>
+
+        <div id="rec-env-warning" class="alert-box alert-warning hidden"></div>
+
+        <div class="card">
+          <div class="form-group">
+            <label class="form-label" for="rec-course-select">Curso de esta clase</label>
+            <select id="rec-course-select" class="form-select" onchange="App.setActiveCourse(this.value)"></select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="rec-session-title">Título de la sesión (opcional)</label>
+            <input type="text" id="rec-session-title" class="form-input" placeholder="Ej: Clase 3 - Introducción práctica">
+          </div>
+          <div id="rec-continuing-banner" class="alert-box alert-info hidden" style="margin-top:10px; margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span id="rec-continuing-text">Continuando sesión existente</span>
+              <button class="btn btn-sm btn-soft" onclick="Recorder.clearContinueTarget()">Cancelar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="recorder-stage">
+          <div class="recorder-status" id="rec-status-pill">Lista para grabar</div>
+          <div class="recorder-timer" id="rec-timer">00:00:00</div>
+          <div class="card-meta" id="rec-meta-info">Formato automático compatible con Android Chrome</div>
+
+          <div class="meter-wrap" aria-hidden="true">
+            <div class="meter-bar" id="rec-meter-bar"></div>
+          </div>
+
+          <div class="rec-controls-row" id="rec-controls-idle">
+            <button class="rec-big-btn" onclick="Recorder.start()" aria-label="Iniciar grabación">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="8"></circle>
+              </svg>
+            </button>
+          </div>
+
+          <div class="rec-controls-row hidden" id="rec-controls-active">
+            <button class="btn btn-warning btn-lg" id="rec-btn-pause" onclick="Recorder.togglePause()">Pausar</button>
+            <button class="btn btn-soft btn-lg" onclick="Recorder.interruptAndKeepOpen()" title="Guarda lo grabado hasta ahora para continuar más tarde">Interrumpir</button>
+            <button class="btn btn-success btn-lg" onclick="Recorder.stopAndSave()">Finalizar</button>
+          </div>
+        </div>
+
+        <!-- Alternativa nativa garantizada cuando Chrome bloquea getUserMedia (file://, content:// o iframe) -->
+        <div class="card">
+          <div class="card-title" style="font-size:14px; margin-bottom:4px;">Alternativa compatible (si el botón rojo está bloqueado)</div>
+          <p class="card-meta" style="margin:0 0 10px;">
+            Funciona incluso abriendo el archivo localmente sin HTTPS en tu Samsung Galaxy A02s. El audio se guarda igual en tu curso y sesión.
+          </p>
+          <input type="file" id="rec-native-capture" accept="audio/*" capture class="hidden" onchange="Recorder.importExternalAudio(event)">
+          <input type="file" id="rec-import-file" accept="audio/*" class="hidden" onchange="Recorder.importExternalAudio(event)">
+          <div class="grid-2" style="margin-bottom:8px;">
+            <button class="btn btn-sm btn-primary" onclick="document.getElementById('rec-native-capture').click()">🎙 Grabadora del móvil</button>
+            <button class="btn btn-sm btn-soft" onclick="document.getElementById('rec-import-file').click()">📁 Importar audio</button>
+          </div>
+          <button class="btn btn-sm btn-soft btn-block" onclick="Recorder.runDiagnostics()">🔍 Comprobar permisos y diagnóstico</button>
+          <div id="rec-diag-output" class="card-meta hidden" style="margin-top:8px; padding:8px; background:var(--surface-alt); border-radius:8px; line-height:1.5;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="font-size:14px; margin-bottom:6px;">Consejos para grabar en clase (Android / Chrome)</div>
+          <ul style="margin:0; padding-left:18px; font-size:13px; color:var(--text-muted);">
+            <li>Puedes cambiar a <strong>Apuntes</strong> mientras grabas; el audio sigue funcionando.</li>
+            <li>Cada 5 segundos se guarda un respaldo automático en tu teléfono para evitar pérdidas.</li>
+            <li>Si necesitas hacer un descanso largo o cerrar la app, pulsa <strong>Interrumpir</strong>: luego podrás pulsar <strong>Continuar</strong> en esa sesión para añadir más audio.</li>
+            <li>Por seguridad de Android/Chrome, el micrófono requiere abrir la web en <strong>HTTPS</strong> o <strong>localhost</strong>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. VISTA: APUNTES
+           ==================================================================== -->
+      <section id="view-notes" class="view">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Cuaderno de Apuntes</h1>
+            <p class="section-subtitle">Escritura rápida con autoguardado</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="NotesUI.newNote()">+ Nuevo</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-notes-editor" onclick="NotesUI.switchTab('editor')">Editor</button>
+          <button class="tab-btn" id="tab-notes-list" onclick="NotesUI.switchTab('list')">Mis apuntes (<span id="notes-count-badge">0</span>)</button>
+        </div>
+
+        <!-- Subvista: Editor de Apuntes -->
+        <div id="notes-panel-editor">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <span class="autosave-pill" id="note-autosave-status">Listo</span>
+              <div class="btn-row" style="justify-content:flex-end;">
+                <button class="btn btn-sm btn-soft" id="btn-toggle-important" onclick="NotesUI.toggleImportant()">⭐ Importante</button>
+                <button class="btn btn-sm btn-soft" id="btn-toggle-preview" onclick="NotesUI.togglePreview()">Vista lectura</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="note-title">Título del apunte</label>
+              <input type="text" id="note-title" class="form-input" placeholder="Ej: Tema 2 - Conceptos clave" oninput="NotesUI.scheduleAutoSave()">
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="note-course">Curso</label>
+                <select id="note-course" class="form-select" onchange="NotesUI.onCourseChange()"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="note-topic">Apartado / Tema</label>
+                <input type="text" id="note-topic" class="form-input" placeholder="Ej: Módulo 1" oninput="NotesUI.scheduleAutoSave()">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="note-session">Asociar a grabación / sesión</label>
+              <select id="note-session" class="form-select" onchange="NotesUI.scheduleAutoSave()"></select>
+            </div>
+
+            <!-- Barra de formato táctil -->
+            <div class="note-toolbar" id="note-toolbar">
+              <button class="tool-btn" type="button" onclick="NotesUI.insertFormat('# ', '')">H1 Título</button>
+              <button class="tool-btn" type="button" onclick="NotesUI.insertFormat('## ', '')">H2 Subtítulo</button>
+              <button class="tool-btn" type="button" onclick="NotesUI.insertFormat('- ', '')">• Lista</button>
+              <button class="tool-btn" type="button" onclick="NotesUI.insertFormat('⭐ IMPORTANTE: ', '')">⭐ Importante</button>
+              <button class="tool-btn" type="button" onclick="NotesUI.insertFormat('💡 OBSERVACIÓN: ', '')">💡 Observación</button>
+              <button class="tool-btn" type="button" onclick="NotesUI.insertTimestamp()">⏱ Marca tiempo</button>
+            </div>
+
+            <textarea id="note-content" class="form-textarea note-editor-area" placeholder="Escribe tus apuntes libremente aquí... Todos los cambios se guardan automáticamente." oninput="NotesUI.scheduleAutoSave()"></textarea>
+            <div id="note-preview-box" class="note-preview hidden"></div>
+
+            <div class="btn-row" style="margin-top:12px;">
+              <button class="btn btn-sm btn-soft" onclick="NotesUI.copyCurrentNote()">Copiar texto</button>
+              <button class="btn btn-sm btn-soft-primary" onclick="ExportUI.exportSingleNote('md')">Guardar .MD</button>
+              <button class="btn btn-sm btn-soft-primary" onclick="ExportUI.exportSingleNote('txt')">Guardar .TXT</button>
+              <button class="btn btn-sm btn-soft-danger" onclick="NotesUI.deleteCurrentNote()">Borrar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subvista: Lista de Apuntes -->
+        <div id="notes-panel-list" class="hidden">
+          <div class="grid-2" style="margin-bottom:10px;">
+            <select id="notes-filter-course" class="form-select" onchange="NotesUI.renderList()"></select>
+            <input type="search" id="notes-search" class="form-input" placeholder="Buscar en apuntes..." oninput="NotesUI.renderList()">
+          </div>
+          <div id="notes-list-container"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           5. VISTA: SESIONES (HISTORIAL, GRABACIONES Y PAPELERA)
+           ==================================================================== -->
+      <section id="view-sessions" class="view">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Sesiones y Audios</h1>
+            <p class="section-subtitle">Reproduce, continúa o gestiona tus clases</p>
+          </div>
+          <button class="btn btn-sm btn-danger" onclick="App.navigate('recorder')">+ Grabar</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-sess-active" onclick="SessionsUI.switchTab('active')">Historial</button>
+          <button class="tab-btn" id="tab-sess-trash" onclick="SessionsUI.switchTab('trash')">Papelera (<span id="trash-count-badge">0</span>)</button>
+        </div>
+
+        <div id="sessions-panel-active">
+          <div class="grid-2" style="margin-bottom:10px;">
+            <select id="sessions-filter-course" class="form-select" onchange="SessionsUI.render()"></select>
+            <input type="search" id="sessions-search" class="form-input" placeholder="Buscar sesión..." oninput="SessionsUI.render()">
+          </div>
+          <div id="sessions-list"></div>
+        </div>
+
+        <div id="sessions-panel-trash" class="hidden">
+          <div class="alert-box alert-info">
+            Los elementos borrados se guardan aquí para que puedas <strong>recuperarlos</strong> si los eliminaste por error.
+          </div>
+          <div id="trash-list"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           6. VISTA: EXPORTAR (GOOGLE NOTEBOOKLM / GEMINI NOTEBOOK)
+           ==================================================================== -->
+      <section id="view-export" class="view">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Exportar a NotebookLM</h1>
+            <p class="section-subtitle">Prepara paquetes de estudio por curso</p>
+          </div>
+        </div>
+
+        <div class="alert-box alert-info">
+          <strong>Nota técnica transparente:</strong> Google NotebookLM no ofrece una API pública para subir archivos automáticamente desde una web local. Por ello, esta herramienta genera los archivos exactos que NotebookLM acepta (<strong>.md, .txt, PDF y audio en WAV/M4A</strong>) organizados por curso y sesión para que los subas en segundos.
+        </div>
+
+        <div class="card">
+          <div class="form-group">
+            <label class="form-label" for="export-course-select">Selecciona el curso a exportar</label>
+            <select id="export-course-select" class="form-select" onchange="ExportUI.renderCourseSummary()"></select>
+          </div>
+          <div id="export-course-summary" class="card-meta" style="margin-bottom:12px;"></div>
+
+          <div class="btn-row" style="margin-bottom:10px;">
+            <button class="btn btn-primary btn-block" onclick="ExportUI.downloadCourseMarkdown()">
+              Descargar paquete Markdown (.md)
+            </button>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <button class="btn btn-soft" onclick="ExportUI.downloadCourseTxt()">Descargar TXT</button>
+            <button class="btn btn-soft" onclick="ExportUI.printCoursePDF()">Exportar PDF</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-soft-primary btn-block" onclick="ExportUI.copyCourseForNotebookLM()">
+              Copiar todo al portapapeles (pegar en NotebookLM)
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:6px;">Audios del curso para NotebookLM</div>
+          <p class="card-meta" style="margin-bottom:10px;">Gemini Notebook no admite .webm, el formato en que graba Chrome. Por eso, al pulsar Descargar, esos audios se convierten a <strong>.wav</strong> (mono; la calidad baja un poco en clases largas para que el archivo no sea enorme).</p>
+          <div id="export-audios-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:8px;">Abrir Google NotebookLM</div>
+          <a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-block">
+            Abrir NotebookLM en nueva pestaña ↗
+          </a>
+          <div class="divider"></div>
+          <strong style="font-size:13px;">Cómo incorporar tus archivos en 3 pasos:</strong>
+          <ol style="margin:6px 0 0; padding-left:18px; font-size:13px; color:var(--text-muted);">
+            <li>Descarga arriba el paquete <strong>.md</strong> (o copia el texto) y los <strong>audios</strong> que necesites.</li>
+            <li>Pulsa <strong>Abrir NotebookLM</strong> y entra en el cuaderno de tu curso (o crea uno nuevo).</li>
+            <li>Pulsa <strong>+ Añadir fuentes</strong> → elige <strong>Subir archivos</strong> (para .md, .txt, PDF o audio) o <strong>Texto copiado</strong> si usaste el botón de copiar.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           7. VISTA: CONFIGURACIÓN, COPIAS DE SEGURIDAD Y CRÉDITOS
+           ==================================================================== -->
+      <section id="view-settings" class="view">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Configuración</h1>
+            <p class="section-subtitle">Almacenamiento, copias y preferencias</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:10px;">Apariencia y lectura</div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <div style="font-weight:700; font-size:14px;">Modo oscuro</div>
+              <div class="card-meta">Ideal para aulas con poca luz</div>
+            </div>
+            <button class="btn btn-sm btn-soft" id="btn-theme-toggle" onclick="SettingsUI.toggleTheme()">Cambiar tema</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:8px;">Almacenamiento local (IndexedDB)</div>
+          <div id="storage-stats" class="card-meta" style="line-height:1.7;">Calculando espacio...</div>
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn btn-sm btn-soft" onclick="SettingsUI.refreshStorageInfo()">Actualizar estado</button>
+            <button class="btn btn-sm btn-soft-danger" onclick="SettingsUI.emptyTrashConfirm()">Vaciar papelera</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:6px;">Copias de seguridad</div>
+          <p class="card-meta" style="margin-bottom:12px;">
+            Exporta tus datos para guardarlos en Google Drive, tarjeta SD o pasarlos a otro dispositivo.
+          </p>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="btn btn-primary btn-block" onclick="BackupUI.exportBackup(false)">
+              Exportar copia rápida (Cursos + Apuntes)
+            </button>
+          </div>
+          <div class="btn-row" style="margin-bottom:12px;">
+            <button class="btn btn-soft btn-block" onclick="BackupUI.exportBackup(true)">
+              Exportar copia COMPLETA (Incluye audios y adjuntos)
+            </button>
+          </div>
+          <div class="divider"></div>
+          <label class="form-label" for="backup-import-file">Restaurar desde archivo de copia (.json)</label>
+          <input type="file" id="backup-import-file" accept=".json,application/json" class="form-input" style="padding:8px;" onchange="BackupUI.importBackup(event)">
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:6px;">Acerca de y Créditos</div>
+          <p style="font-size:13px; color:var(--text-muted); margin:0 0 10px;">
+            Cuaderno Inteligente de Clases — Aplicación web offline-first diseñada para uso móvil intensivo durante clases y formaciones.
+          </p>
+          <div style="background:var(--surface-alt); padding:12px; border-radius:var(--radius-md); font-size:13px; line-height:1.8;">
+            <strong>CRÉDITOS: RUBÉN SBARSKY.</strong><br>
+            <strong>FECHA 📆 :</strong> 11/12/2026.<br>
+            <strong>HORA 🕰:</strong> 07:15:32.<br>
+            <strong>VALENCIA.</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" id="nav-home" onclick="App.navigate('home')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Inicio</span>
+      </button>
+
+      <button class="nav-item" id="nav-courses" onclick="App.navigate('courses')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Cursos</span>
+      </button>
+
+      <button class="nav-item nav-rec" id="nav-recorder" onclick="App.navigate('recorder')">
+        <span class="nav-rec-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          </svg>
+        </span>
+        <span>Grabar</span>
+      </button>
+
+      <button class="nav-item" id="nav-notes" onclick="App.navigate('notes')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        <span>Apuntes</span>
+      </button>
+
+      <button class="nav-item" id="nav-sessions" onclick="App.navigate('sessions')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>Sesiones</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL GENÉRICO (CONFIRMACIONES, FORMULARIOS, DETALLES DE CURSO) -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet" id="modal-sheet"></div>
+  </div>
+
+  <!-- NOTIFICACIONES TOAST -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ÁREA OCULTA PARA IMPRESIÓN / EXPORTACIÓN PDF -->
+  <div id="print-area"></div>
+
+  <script>
+    'use strict';
+
+    /* ==========================================================================
+       1. UTILIDADES GENERALES Y SEGURIDAD
+       ========================================================================== */
+    const Utils = {
+      uid(prefix = 'id') {
+        if (window.crypto && crypto.randomUUID) {
+          return `${prefix}_${crypto.randomUUID()}`;
+        }
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+      },
+
+      escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      },
+
+      formatDuration(totalSec) {
+        const s = Math.max(0, Math.floor(totalSec || 0));
+        const hrs = Math.floor(s / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        const secs = s % 60;
+        return [hrs, mins, secs].map(v => String(v).padStart(2, '0')).join(':');
+      },
+
+      formatDateTime(ts) {
+        if (!ts) return '';
+        const d = new Date(ts);
+        return d.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
+               ' ' + d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      },
+
+      formatShortDate(dateStr) {
+        if (!dateStr) return '—';
+        const parts = dateStr.split('-');
+        if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        return dateStr;
+      },
+
+      formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return '0 B';
+        const units = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+        return (bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 2) + ' ' + units[i];
+      },
+
+      safeFilename(name) {
+        return (name || 'archivo')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-zA-Z0-9_-]+/g, '_')
+          .replace(/^_+|_+$/g, '')
+          .slice(0, 60) || 'archivo';
+      },
+
+      downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 1200);
+      },
+
+      /* Formatos de audio que Gemini Notebook / NotebookLM aceptan tal cual */
+      isNotebookAudio(mime) {
+        const m = (mime || '').toLowerCase();
+        return m.includes('mp4') || m.includes('ogg') || m.includes('wav') || m.includes('mpeg') || m.includes('mp3') || m.includes('aac');
+      },
+
+      /* Convierte audio (p. ej. WebM/Opus de Chrome, no admitido) a WAV mono 16 bits.
+         La frecuencia baja según la duración para no agotar la memoria del móvil:
+         hasta 30 min 16 kHz, hasta 90 min 12 kHz, más de 90 min 8 kHz. */
+      async blobToWav(blob, durationSec) {
+        const Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        if (!Ctx) throw new Error('Este navegador no puede convertir audio.');
+        const dur = durationSec || 0;
+        const rate = dur <= 1800 ? 16000 : (dur <= 5400 ? 12000 : 8000);
+        const raw = await blob.arrayBuffer();
+        const ctx = new Ctx(1, rate, rate);
+        let decoded = await new Promise((resolve, reject) => {
+          const p = ctx.decodeAudioData(raw, resolve, reject);
+          if (p && typeof p.catch === 'function') p.catch(reject);
+        });
+        const n = decoded.length;
+        const chs = decoded.numberOfChannels;
+        const pcm = new Int16Array(n);
+        const chData = [];
+        for (let c = 0; c < chs; c++) chData.push(decoded.getChannelData(c));
+        for (let i = 0; i < n; i++) {
+          let v = 0;
+          for (let c = 0; c < chs; c++) v += chData[c][i];
+          v /= chs;
+          if (v > 1) v = 1; else if (v < -1) v = -1;
+          pcm[i] = v < 0 ? v * 0x8000 : v * 0x7FFF;
+        }
+        decoded = null;
+        const header = new ArrayBuffer(44);
+        const dv = new DataView(header);
+        const wr = (off, str) => { for (let i = 0; i < str.length; i++) dv.setUint8(off + i, str.charCodeAt(i)); };
+        const dataBytes = pcm.length * 2;
+        wr(0, 'RIFF'); dv.setUint32(4, 36 + dataBytes, true); wr(8, 'WAVE');
+        wr(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+        dv.setUint32(24, rate, true); dv.setUint32(28, rate * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+        wr(36, 'data'); dv.setUint32(40, dataBytes, true);
+        return new Blob([header, pcm], { type: 'audio/wav' });
+      },
+
+      copyText(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      },
+
+      blobToBase64(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+      },
+
+      base64ToBlob(dataUrl, fallbackType = 'application/octet-stream') {
+        const parts = dataUrl.split(',');
+        const mimeMatch = parts[0].match(/:(.*?);/);
+        const mime = mimeMatch ? mimeMatch[1] : fallbackType;
+        const bin = atob(parts[1]);
+        const len = bin.length;
+        const arr = new Uint8Array(len);
+        for (let i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+        return new Blob([arr], { type: mime });
+      },
+
+      renderMarkdown(md) {
+        const lines = (md || '').split('\n');
+        let html = '';
+        let inList = false;
+
+        for (let raw of lines) {
+          const line = Utils.escapeHtml(raw);
+          if (line.startsWith('# ')) {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += `<h1>${line.slice(2)}</h1>`;
+          } else if (line.startsWith('## ')) {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += `<h2>${line.slice(3)}</h2>`;
+          } else if (line.startsWith('- ') || line.startsWith('* ')) {
+            if (!inList) { html += '<ul>'; inList = true; }
+            html += `<li>${line.slice(2)}</li>`;
+          } else if (line.includes('⭐')) {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += `<div class="hl-imp">${line}</div>`;
+          } else if (line.includes('💡')) {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += `<div class="hl-obs">${line}</div>`;
+          } else if (line.trim() === '') {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += '<div style="height:8px;"></div>';
+          } else {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += `<p style="margin:4px 0;">${line}</p>`;
+          }
+        }
+        if (inList) html += '</ul>';
+        return html || '<p style="color:var(--text-soft);">Apunte vacío.</p>';
+      }
+    };
+
+    /* ==========================================================================
+       2. PREFERENCIAS LOCALES SEGURAS (LocalStorage con fallback en memoria)
+       ========================================================================== */
+    const Prefs = {
+      mem: {},
+      get(key, def = null) {
+        try {
+          const v = window.localStorage.getItem('ci_ruben_' + key);
+          return v !== null ? JSON.parse(v) : (key in this.mem ? this.mem[key] : def);
+        } catch {
+          return key in this.mem ? this.mem[key] : def;
+        }
+      },
+      set(key, val) {
+        this.mem[key] = val;
+        try {
+          window.localStorage.setItem('ci_ruben_' + key, JSON.stringify(val));
+        } catch {
+          /* Silencioso si el entorno restringe localStorage */
+        }
+      }
+    };
+
+    /* ==========================================================================
+       3. CAPA DE PERSISTENCIA INDEXEDDB (DATOS + AUDIOS + ADJUNTOS + BORRADORES)
+       ========================================================================== */
+    const DB = {
+      name: 'CuadernoInteligenteRubenDB',
+      version: 1,
+      instance: null,
+
+      open() {
+        return new Promise((resolve, reject) => {
+          if (this.instance) return resolve(this.instance);
+          if (!window.indexedDB) {
+            return reject(new Error('Este navegador no soporta IndexedDB.'));
+          }
+          const req = indexedDB.open(this.name, this.version);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('courses')) {
+              db.createObjectStore('courses', { keyPath: 'id' });
+            }
+            if (!db.objectStoreNames.contains('sessions')) {
+              const s = db.createObjectStore('sessions', { keyPath: 'id' });
+              s.createIndex('courseId', 'courseId', { unique: false });
+            }
+            if (!db.objectStoreNames.contains('audioSegments')) {
+              const a = db.createObjectStore('audioSegments', { keyPath: 'id' });
+              a.createIndex('sessionId', 'sessionId', { unique: false });
+            }
+            if (!db.objectStoreNames.contains('notes')) {
+              const n = db.createObjectStore('notes', { keyPath: 'id' });
+              n.createIndex('courseId', 'courseId', { unique: false });
+            }
+            if (!db.objectStoreNames.contains('attachments')) {
+              const at = db.createObjectStore('attachments', { keyPath: 'id' });
+              at.createIndex('courseId', 'courseId', { unique: false });
+            }
+            if (!db.objectStoreNames.contains('drafts')) {
+              db.createObjectStore('drafts', { keyPath: 'key' });
+            }
+          };
+          req.onsuccess = (e) => {
+            this.instance = e.target.result;
+            resolve(this.instance);
+          };
+          req.onerror = () => reject(req.error);
+        });
+      },
+
+      async tx(storeName, mode, fn) {
+        const db = await this.open();
+        return new Promise((resolve, reject) => {
+          const transaction = db.transaction(storeName, mode);
+          const store = transaction.objectStore(storeName);
+          let result;
+          try {
+            const req = fn(store);
+            if (req && typeof req.onsuccess !== 'undefined') {
+              req.onsuccess = () => { result = req.result; };
+              req.onerror = () => reject(req.error);
+            } else {
+              result = req;
+            }
+          } catch (err) {
+            reject(err);
+            return;
+          }
+          transaction.oncomplete = () => resolve(result);
+          transaction.onerror = () => reject(transaction.error);
+        });
+      },
+
+      getAll(storeName) {
+        return this.tx(storeName, 'readonly', store => store.getAll());
+      },
+      get(storeName, key) {
+        return this.tx(storeName, 'readonly', store => store.get(key));
+      },
+      put(storeName, item) {
+        return this.tx(storeName, 'readwrite', store => store.put(item));
+      },
+      delete(storeName, key) {
+        return this.tx(storeName, 'readwrite', store => store.delete(key));
+      },
+      clear(storeName) {
+        return this.tx(storeName, 'readwrite', store => store.clear());
+      }
+    };
+
+    /* ==========================================================================
+       4. INTERFAZ DE MODALES Y TOASTS (SIN ALERT NI CONFIRM NATIVOS)
+       ========================================================================== */
+    const UI = {
+      toast(msg, duration = 2800) {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s ease';
+          setTimeout(() => el.remove(), 220);
+        }, duration);
+      },
+
+      openModal(html) {
+        const backdrop = document.getElementById('modal-backdrop');
+        const sheet = document.getElementById('modal-sheet');
+        sheet.innerHTML = html;
+        backdrop.classList.add('open');
+      },
+
+      closeModal() {
+        document.getElementById('modal-backdrop').classList.remove('open');
+      },
+
+      confirm(title, message, confirmLabel = 'Confirmar', danger = true) {
+        return new Promise((resolve) => {
+          this.openModal(`
+            <h3 class="modal-title">${Utils.escapeHtml(title)}</h3>
+            <p style="font-size:14px; color:var(--text-muted); margin:0 0 16px;">${Utils.escapeHtml(message)}</p>
+            <div class="btn-row">
+              <button class="btn btn-soft" id="m-cancel">Cancelar</button>
+              <button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" id="m-ok">${Utils.escapeHtml(confirmLabel)}</button>
+            </div>
+          `);
+          document.getElementById('m-cancel').onclick = () => { this.closeModal(); resolve(false); };
+          document.getElementById('m-ok').onclick = () => { this.closeModal(); resolve(true); };
+        });
+      },
+
+      prompt(title, defaultValue = '', placeholder = '') {
+        return new Promise((resolve) => {
+          this.openModal(`
+            <h3 class="modal-title">${Utils.escapeHtml(title)}</h3>
+            <div class="form-group">
+              <input type="text" id="m-input" class="form-input" value="${Utils.escapeHtml(defaultValue)}" placeholder="${Utils.escapeHtml(placeholder)}">
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-soft" id="m-cancel">Cancelar</button>
+              <button class="btn btn-primary" id="m-ok">Guardar</button>
+            </div>
+          `);
+          const inp = document.getElementById('m-input');
+          setTimeout(() => { inp.focus(); inp.select(); }, 50);
+          document.getElementById('m-cancel').onclick = () => { this.closeModal(); resolve(null); };
+          document.getElementById('m-ok').onclick = () => {
+            const val = inp.value.trim();
+            this.closeModal();
+            resolve(val || null);
+          };
+        });
+      }
+    };
+
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') UI.closeModal();
+    });
+
+    /* ==========================================================================
+       5. ESTADO CENTRAL DE LA APLICACIÓN
+       ========================================================================== */
+    const State = {
+      courses: [],
+      sessions: [],
+      audioSegments: [],
+      notes: [],
+      attachments: [],
+      activeCourseId: '',
+      currentView: 'home',
+      objectUrls: []
+    };
+
+    const App = {
+      async init() {
+        try {
+          // Aplicar tema guardado
+          const savedTheme = Prefs.get('theme', 'light');
+          if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+
+          document.getElementById('home-today-date').textContent =
+            new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
+
+          await DB.open();
+          await this.reloadAll();
+
+          // Crear un curso inicial de bienvenida si la BD está completamente vacía
+          if (State.courses.length === 0) {
+            const defaultCourse = {
+              id: Utils.uid('course'),
+              name: 'Curso General / Clases',
+              center: 'Mi centro de formación',
+              teacher: '',
+              startDate: new Date().toISOString().slice(0, 10),
+              endDate: '',
+              description: 'Curso inicial creado automáticamente para que puedas grabar o tomar apuntes al instante. Puedes editarlo o crear nuevos cursos.',
+              materials: [],
+              createdAt: Date.now(),
+              updatedAt: Date.now(),
+              deletedAt: null
+            };
+            await DB.put('courses', defaultCourse);
+            await this.reloadAll();
+          }
+
+          // Restaurar curso activo
+          const savedCourse = Prefs.get('activeCourseId', '');
+          const activeCourses = this.getActiveCourses();
+          if (savedCourse && activeCourses.some(c => c.id === savedCourse)) {
+            State.activeCourseId = savedCourse;
+          } else if (activeCourses.length > 0) {
+            State.activeCourseId = activeCourses[0].id;
+          }
+
+          this.syncAllSelectors();
+          this.renderHome();
+          CoursesUI.render();
+          NotesUI.init();
+          SessionsUI.render();
+          ExportUI.renderCourseSummary();
+          Recorder.checkEnvironment();
+          await Recorder.checkPendingDraft();
+        } catch (err) {
+          console.error(err);
+          UI.toast('Error al iniciar almacenamiento local: ' + err.message, 5000);
+        }
+      },
+
+      async reloadAll() {
+        const [courses, sessions, audioSegments, notes, attachments] = await Promise.all([
+          DB.getAll('courses'),
+          DB.getAll('sessions'),
+          DB.getAll('audioSegments'),
+          DB.getAll('notes'),
+          DB.getAll('attachments')
+        ]);
+        State.courses = courses.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        State.sessions = sessions.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        State.audioSegments = audioSegments.sort((a, b) => (a.segmentIndex || 0) - (b.segmentIndex || 0));
+        State.notes = notes.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        State.attachments = attachments.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      },
+
+      getActiveCourses() {
+        return State.courses.filter(c => !c.deletedAt);
+      },
+
+      getCourseById(id) {
+        return State.courses.find(c => c.id === id) || null;
+      },
+
+      setActiveCourse(courseId) {
+        State.activeCourseId = courseId;
+        Prefs.set('activeCourseId', courseId);
+        this.syncAllSelectors();
+      },
+
+      syncAllSelectors() {
+        const activeCourses = this.getActiveCourses();
+        const active = this.getCourseById(State.activeCourseId);
+        document.getElementById('header-active-course').textContent =
+          active ? active.name : 'Sin curso seleccionado';
+
+        const fillSelect = (id, includeAll = false, selectedVal = State.activeCourseId) => {
+          const sel = document.getElementById(id);
+          if (!sel) return;
+          let html = includeAll ? '<option value="">Todos los cursos</option>' : '';
+          if (!includeAll && activeCourses.length === 0) {
+            html = '<option value="">Crea un curso primero</option>';
+          } else {
+            html += activeCourses.map(c =>
+              `<option value="${c.id}" ${c.id === selectedVal ? 'selected' : ''}>${Utils.escapeHtml(c.name)}</option>`
+            ).join('');
+          }
+          sel.innerHTML = html;
+        };
+
+        fillSelect('home-course-select', false, State.activeCourseId);
+        fillSelect('rec-course-select', false, State.activeCourseId);
+        fillSelect('export-course-select', false, State.activeCourseId);
+        fillSelect('notes-filter-course', true, document.getElementById('notes-filter-course')?.value || '');
+        fillSelect('sessions-filter-course', true, document.getElementById('sessions-filter-course')?.value || '');
+
+        const noteCourseSel = document.getElementById('note-course');
+        if (noteCourseSel) {
+          const curVal = NotesUI.currentNote?.courseId || State.activeCourseId;
+          fillSelect('note-course', false, curVal);
+        }
+      },
+
+      navigate(view) {
+        State.currentView = view;
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        const target = document.getElementById('view-' + view);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+        const navBtn = document.getElementById('nav-' + view);
+        if (navBtn) navBtn.classList.add('active');
+
+        document.getElementById('hdr-btn-export').classList.toggle('active', view === 'export');
+        document.getElementById('hdr-btn-settings').classList.toggle('active', view === 'settings');
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        if (view === 'home') this.renderHome();
+        if (view === 'courses') CoursesUI.render();
+        if (view === 'notes') { NotesUI.refreshSessionDropdown(); NotesUI.renderList(); }
+        if (view === 'sessions') SessionsUI.render();
+        if (view === 'export') ExportUI.renderCourseSummary();
+        if (view === 'settings') SettingsUI.refreshStorageInfo();
+      },
+
+      quickStartRecording() {
+        this.navigate('recorder');
+        if (!Recorder.isRecording) {
+          Recorder.start();
+        }
+      },
+
+      revokeTempUrls() {
+        State.objectUrls.forEach(u => {
+          try { URL.revokeObjectURL(u); } catch {}
+        });
+        State.objectUrls = [];
+      },
+
+      renderHome() {
+        const courses = this.getActiveCourses();
+        const sessions = State.sessions.filter(s => !s.deletedAt);
+        const notes = State.notes.filter(n => !n.deletedAt);
+
+        document.getElementById('stat-courses').textContent = courses.length;
+        document.getElementById('stat-sessions').textContent = sessions.length;
+        document.getElementById('stat-notes').textContent = notes.length;
+
+        const cList = document.getElementById('home-courses-list');
+        if (courses.length === 0) {
+          cList.innerHTML = `<div class="empty-state">Aún no tienes cursos. Crea tu primer curso para empezar.</div>`;
+        } else {
+          cList.innerHTML = courses.slice(0, 3).map(c => {
+            const sCount = sessions.filter(s => s.courseId === c.id).length;
+            const nCount = notes.filter(n => n.courseId === c.id).length;
+            return `
+              <div class="card" onclick="CoursesUI.openDetail('${c.id}')" style="cursor:pointer;">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">${Utils.escapeHtml(c.name)}</h3>
+                    <div class="card-meta">${Utils.escapeHtml(c.center || 'Sin centro')} ${c.teacher ? '• ' + Utils.escapeHtml(c.teacher) : ''}</div>
+                  </div>
+                  ${c.id === State.activeCourseId ? '<span class="badge badge-primary">Activo</span>' : ''}
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <span class="badge">🎙 ${sCount} sesiones</span>
+                  <span class="badge">📝 ${nCount} apuntes</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const sList = document.getElementById('home-recent-sessions');
+        if (sessions.length === 0) {
+          sList.innerHTML = `<div class="empty-state">Todavía no has grabado ninguna clase. Pulsa <strong>Grabar clase ahora</strong> cuando comience tu sesión.</div>`;
+        } else {
+          sList.innerHTML = sessions.slice(0, 3).map(s => {
+            const c = this.getCourseById(s.courseId);
+            const segs = State.audioSegments.filter(a => a.sessionId === s.id);
+            const totalSec = segs.reduce((acc, item) => acc + (item.durationSec || 0), 0);
+            return `
+              <div class="card" onclick="App.navigate('sessions')" style="cursor:pointer;">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">${Utils.escapeHtml(s.title)}</h3>
+                    <div class="card-meta">${Utils.escapeHtml(c ? c.name : 'Sin curso')} • ${Utils.formatDateTime(s.createdAt)}</div>
+                  </div>
+                  <span class="badge ${s.status === 'interrupted' ? 'badge-warning' : 'badge-success'}">
+                    ${s.status === 'interrupted' ? 'Interrumpida' : Utils.formatDuration(totalSec)}
+                  </span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    };
+
+    /* ==========================================================================
+       6. MÓDULO DE CURSOS (CREAR, EDITAR, ADJUNTOS, MATERIAL COMPLEMENTARIO)
+       ========================================================================== */
+    const CoursesUI = {
+      render() {
+        const q = (document.getElementById('courses-search')?.value || '').trim().toLowerCase();
+        const courses = App.getActiveCourses().filter(c => {
+          if (!q) return true;
+          return (c.name || '').toLowerCase().includes(q) ||
+                 (c.center || '').toLowerCase().includes(q) ||
+                 (c.teacher || '').toLowerCase().includes(q);
+        });
+
+        const container = document.getElementById('courses-list');
+        if (courses.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              No se encontraron cursos.<br>
+              <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="CoursesUI.openForm()">+ Crear curso</button>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = courses.map(c => {
+          const sCount = State.sessions.filter(s => !s.deletedAt && s.courseId === c.id).length;
+          const nCount = State.notes.filter(n => !n.deletedAt && n.courseId === c.id).length;
+          const aCount = State.attachments.filter(a => !a.deletedAt && a.courseId === c.id).length;
+          return `
+            <div class="card">
+              <div class="card-header">
+                <div style="flex:1; min-width:0;" onclick="CoursesUI.openDetail('${c.id}')" style="cursor:pointer;">
+                  <h3 class="card-title">${Utils.escapeHtml(c.name)}</h3>
+                  <div class="card-meta">
+                    ${Utils.escapeHtml(c.center || 'Centro no indicado')}
+                    ${c.teacher ? ' • Prof. ' + Utils.escapeHtml(c.teacher) : ''}
+                  </div>
+                  <div class="card-meta">
+                    ${c.startDate ? 'Inicio: ' + Utils.formatShortDate(c.startDate) : ''}
+                    ${c.endDate ? ' — Fin: ' + Utils.formatShortDate(c.endDate) : ''}
+                  </div>
+                </div>
+                ${c.id === State.activeCourseId ? '<span class="badge badge-primary">Activo</span>' : ''}
+              </div>
+
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+                <span class="badge">🎙 ${sCount} sesiones</span>
+                <span class="badge">📝 ${nCount} apuntes</span>
+                <span class="badge">📎 ${aCount} adjuntos</span>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn btn-sm btn-soft-primary" onclick="CoursesUI.openDetail('${c.id}')">Abrir curso</button>
+                <button class="btn btn-sm btn-soft" onclick="App.setActiveCourse('${c.id}'); CoursesUI.render(); UI.toast('Curso activado');">Activar</button>
+                <button class="btn btn-sm btn-soft" onclick="CoursesUI.openForm('${c.id}')">Editar</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      },
+
+      openForm(courseId = null) {
+        const c = courseId ? App.getCourseById(courseId) : null;
+        UI.openModal(`
+          <h3 class="modal-title">${c ? 'Editar curso' : 'Nuevo curso'}</h3>
+          <form id="course-form">
+            <div class="form-group">
+              <label class="form-label">Nombre del curso *</label>
+              <input type="text" id="cf-name" class="form-input" required value="${Utils.escapeHtml(c?.name || '')}" placeholder="Ej: Inteligencia Artificial Aplicada">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Centro de formación</label>
+              <input type="text" id="cf-center" class="form-input" value="${Utils.escapeHtml(c?.center || '')}" placeholder="Ej: Universidad / Academia">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Profesor / Formador</label>
+              <input type="text" id="cf-teacher" class="form-input" value="${Utils.escapeHtml(c?.teacher || '')}" placeholder="Nombre del profesor">
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Fecha de inicio</label>
+                <input type="date" id="cf-start" class="form-input" value="${Utils.escapeHtml(c?.startDate || '')}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Fecha de fin</label>
+                <input type="date" id="cf-end" class="form-input" value="${Utils.escapeHtml(c?.endDate || '')}">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Descripción</label>
+              <textarea id="cf-desc" class="form-textarea" style="min-height:80px;" placeholder="Objetivos, horario, aula...">${Utils.escapeHtml(c?.description || '')}</textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-soft" onclick="UI.closeModal()">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Guardar curso</button>
+            </div>
+          </form>
+        `);
+
+        document.getElementById('course-form').onsubmit = async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('cf-name').value.trim();
+          if (!name) return;
+          const now = Date.now();
+          const record = {
+            id: c ? c.id : Utils.uid('course'),
+            name,
+            center: document.getElementById('cf-center').value.trim(),
+            teacher: document.getElementById('cf-teacher').value.trim(),
+            startDate: document.getElementById('cf-start').value,
+            endDate: document.getElementById('cf-end').value,
+            description: document.getElementById('cf-desc').value.trim(),
+            materials: c?.materials || [],
+            createdAt: c ? c.createdAt : now,
+            updatedAt: now,
+            deletedAt: null
+          };
+          await DB.put('courses', record);
+          await App.reloadAll();
+          if (!c) App.setActiveCourse(record.id);
+          else App.syncAllSelectors();
+          UI.closeModal();
+          this.render();
+          App.renderHome();
+          UI.toast(c ? 'Curso actualizado' : 'Curso creado');
+        };
+      },
+
+      openDetail(courseId) {
+        const c = App.getCourseById(courseId);
+        if (!c) return;
+        const sessions = State.sessions.filter(s => !s.deletedAt && s.courseId === c.id);
+        const notes = State.notes.filter(n => !n.deletedAt && n.courseId === c.id);
+        const attachments = State.attachments.filter(a => !a.deletedAt && a.courseId === c.id);
+        const materials = c.materials || [];
+
+        UI.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <h3 class="modal-title" style="margin-bottom:4px;">${Utils.escapeHtml(c.name)}</h3>
+            <button class="btn btn-sm btn-soft" onclick="UI.closeModal()">Cerrar</button>
+          </div>
+          <div class="card-meta" style="margin-bottom:10px;">
+            ${Utils.escapeHtml(c.center || 'Sin centro')} ${c.teacher ? '• Prof. ' + Utils.escapeHtml(c.teacher) : ''}<br>
+            ${c.startDate ? 'Inicio: ' + Utils.formatShortDate(c.startDate) : ''} ${c.endDate ? ' | Fin: ' + Utils.formatShortDate(c.endDate) : ''}
+          </div>
+          ${c.description ? `<p style="font-size:13px; background:var(--surface-alt); padding:10px; border-radius:8px; margin:0 0 12px;">${Utils.escapeHtml(c.description)}</p>` : ''}
+
+          <div class="btn-row" style="margin-bottom:12px;">
+            <button class="btn btn-sm btn-danger" onclick="App.setActiveCourse('${c.id}'); UI.closeModal(); App.navigate('recorder');">🎙 Grabar clase</button>
+            <button class="btn btn-sm btn-primary" onclick="App.setActiveCourse('${c.id}'); UI.closeModal(); NotesUI.newNoteAndOpen();">📝 Nuevo apunte</button>
+          </div>
+
+          <div class="divider"></div>
+          <div style="font-weight:800; font-size:14px; margin-bottom:6px;">Documentos adjuntos (${attachments.length})</div>
+          <input type="file" id="course-attach-input" class="form-input" style="padding:7px; margin-bottom:8px;" onchange="CoursesUI.addAttachment('${c.id}', event)">
+          ${attachments.length === 0 ? '<div class="card-meta">Sin documentos adjuntos.</div>' : attachments.map(a => `
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px; background:var(--surface-alt); border-radius:8px; margin-bottom:6px;">
+              <div style="min-width:0;">
+                <div style="font-size:13px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${Utils.escapeHtml(a.name)}</div>
+                <div class="card-meta">${Utils.formatBytes(a.size)}</div>
+              </div>
+              <div style="display:flex; gap:4px; flex-shrink:0;">
+                <button class="btn btn-sm btn-soft-primary" onclick="CoursesUI.downloadAttachment('${a.id}')">Descargar</button>
+                <button class="btn btn-sm btn-soft-danger" onclick="CoursesUI.deleteAttachment('${a.id}', '${c.id}')">✕</button>
+              </div>
+            </div>
+          `).join('')}
+
+          <div class="divider"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-weight:800; font-size:14px;">Material complementario (${materials.length})</span>
+            <button class="btn btn-sm btn-soft" onclick="CoursesUI.addMaterialPrompt('${c.id}')">+ Añadir enlace/libro</button>
+          </div>
+          ${materials.length === 0 ? '<div class="card-meta">Sin material complementario.</div>' : materials.map(m => `
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px; background:var(--surface-alt); border-radius:8px; margin-bottom:6px;">
+              <div style="min-width:0;">
+                <div style="font-size:13px; font-weight:700;">${Utils.escapeHtml(m.title)}</div>
+                ${m.url ? `<a href="${Utils.escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" style="font-size:12px; color:var(--primary); word-break:break-all;">${Utils.escapeHtml(m.url)}</a>` : ''}
+              </div>
+              <button class="btn btn-sm btn-soft-danger" onclick="CoursesUI.removeMaterial('${c.id}', '${m.id}')">✕</button>
+            </div>
+          `).join('')}
+
+          <div class="divider"></div>
+          <div class="card-meta" style="margin-bottom:10px;">
+            Resumen: ${sessions.length} sesiones grabadas • ${notes.length} apuntes
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-soft" onclick="CoursesUI.openForm('${c.id}')">Editar datos</button>
+            <button class="btn btn-sm btn-soft-primary" onclick="App.setActiveCourse('${c.id}'); UI.closeModal(); App.navigate('export');">Exportar NotebookLM</button>
+            <button class="btn btn-sm btn-soft-danger" onclick="CoursesUI.softDelete('${c.id}')">Borrar curso</button>
+          </div>
+        `);
+      },
+
+      async addAttachment(courseId, event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const att = {
+          id: Utils.uid('att'),
+          courseId,
+          name: file.name,
+          type: file.type || 'application/octet-stream',
+          size: file.size,
+          blob: file,
+          createdAt: Date.now(),
+          deletedAt: null
+        };
+        await DB.put('attachments', att);
+        await App.reloadAll();
+        UI.toast('Documento adjuntado');
+        this.openDetail(courseId);
+      },
+
+      downloadAttachment(attId) {
+        const att = State.attachments.find(a => a.id === attId);
+        if (!att || !att.blob) return;
+        Utils.downloadBlob(att.blob, att.name);
+      },
+
+      async deleteAttachment(attId, courseId) {
+        const ok = await UI.confirm('Eliminar documento', '¿Mover este documento adjunto a la papelera?', 'Mover a papelera');
+        if (!ok) return;
+        const att = State.attachments.find(a => a.id === attId);
+        if (att) {
+          att.deletedAt = Date.now();
+          await DB.put('attachments', att);
+          await App.reloadAll();
+          UI.toast('Documento enviado a la papelera');
+          this.openDetail(courseId);
+        }
+      },
+
+      async addMaterialPrompt(courseId) {
+        const title = await UI.prompt('Nombre del material o referencia', '', 'Ej: PDF oficial o enlace de vídeo');
+        if (!title) { this.openDetail(courseId); return; }
+        const url = await UI.prompt('Enlace web (opcional)', '', 'https://...');
+        const c = App.getCourseById(courseId);
+        if (c) {
+          c.materials = c.materials || [];
+          c.materials.push({ id: Utils.uid('mat'), title, url: url || '' });
+          c.updatedAt = Date.now();
+          await DB.put('courses', c);
+          await App.reloadAll();
+          UI.toast('Material añadido');
+          this.openDetail(courseId);
+        }
+      },
+
+      async removeMaterial(courseId, matId) {
+        const c = App.getCourseById(courseId);
+        if (!c) return;
+        c.materials = (c.materials || []).filter(m => m.id !== matId);
+        c.updatedAt = Date.now();
+        await DB.put('courses', c);
+        await App.reloadAll();
+        this.openDetail(courseId);
+      },
+
+      async softDelete(courseId) {
+        const c = App.getCourseById(courseId);
+        if (!c) return;
+        const ok = await UI.confirm(
+          'Mover curso a la papelera',
+          `¿Deseas mover "${c.name}" a la papelera? Podrás recuperarlo desde Sesiones > Papelera.`,
+          'Mover a papelera'
+        );
+        if (!ok) return;
+        c.deletedAt = Date.now();
+        await DB.put('courses', c);
+        await App.reloadAll();
+        if (State.activeCourseId === courseId) {
+          const next = App.getActiveCourses()[0];
+          State.activeCourseId = next ? next.id : '';
+          Prefs.set('activeCourseId', State.activeCourseId);
+        }
+        App.syncAllSelectors();
+        this.render();
+        App.renderHome();
+        UI.toast('Curso movido a la papelera');
+      }
+    };
+
+    /* ==========================================================================
+       7. MÓDULO DE GRABACIÓN DE AUDIO (MediaRecorder + RESPALDO CADA 5s + MULTIPARTE)
+       ========================================================================== */
+    const Recorder = {
+      mediaRecorder: null,
+      stream: null,
+      audioCtx: null,
+      analyser: null,
+      meterRaf: null,
+      chunks: [],
+      mimeType: '',
+      isRecording: false,
+      isPaused: false,
+      startTime: 0,
+      elapsedBeforePause: 0,
+      timerInterval: null,
+      continueSessionId: null,
+      currentCourseId: null,
+      currentTitle: '',
+      starting: false,
+      finishing: false,
+      draftSeq: 0,
+      wakeLock: null,
+      lastError: '',
+
+      getSupportedMimeType() {
+        if (typeof MediaRecorder === 'undefined') return '';
+        const candidates = [
+          'audio/webm;codecs=opus',
+          'audio/webm',
+          'audio/mp4',
+          'audio/ogg;codecs=opus',
+          'audio/ogg'
+        ];
+        for (const t of candidates) {
+          if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) return t;
+        }
+        return '';
+      },
+
+      getExtensionFromMime(mime) {
+        if (!mime) return 'webm';
+        if (mime.includes('mp4')) return 'm4a';
+        if (mime.includes('ogg')) return 'ogg';
+        if (mime.includes('wav')) return 'wav';
+        return 'webm';
+      },
+
+      checkEnvironment() {
+        const warnBox = document.getElementById('rec-env-warning');
+        const reasons = [];
+        const isInIframe = window.self !== window.top;
+        const proto = location.protocol;
+
+        if (!this.isHttpsOrLocal()) {
+          reasons.push(`Estás abriendo la app en protocolo <strong>${Utils.escapeHtml(proto)}</strong> (archivo local). Chrome bloquea el micrófono directo fuera de HTTPS aunque tengas el permiso activado. Usa el botón <strong>🎙 Grabadora del móvil</strong> de abajo o abre la web desde HTTPS.`);
+        }
+        if (isInIframe) {
+          reasons.push('La aplicación se está ejecutando dentro de una vista previa embebida (iframe), que suele restringir el micrófono. Ábrela directamente en una pestaña propia de Chrome o usa <strong>🎙 Grabadora del móvil</strong>.');
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          reasons.push('Este entorno no habilita la API de micrófono directo (getUserMedia).');
+        }
+        if (typeof MediaRecorder === 'undefined') {
+          reasons.push('MediaRecorder no está disponible en este navegador.');
+        }
+        if (reasons.length > 0) {
+          warnBox.innerHTML = '<strong>Aviso del navegador:</strong><br>' + reasons.join('<br>');
+          warnBox.classList.remove('hidden');
+        } else {
+          warnBox.classList.add('hidden');
+        }
+        const mime = this.getSupportedMimeType();
+        document.getElementById('rec-meta-info').textContent =
+          mime ? `Formato detectado: ${mime}` : 'Formato de audio por defecto del navegador';
+      },
+
+      async runDiagnostics() {
+        const out = document.getElementById('rec-diag-output');
+        out.classList.remove('hidden');
+        let permState = 'desconocido';
+        if (navigator.permissions && navigator.permissions.query) {
+          try {
+            const p = await navigator.permissions.query({ name: 'microphone' });
+            permState = p.state;
+          } catch {
+            permState = 'no consultable';
+          }
+        }
+        const lines = [
+          `Protocolo: <strong>${Utils.escapeHtml(location.protocol)}</strong>`,
+          `Abierta desde https o localhost: <strong>${this.isHttpsOrLocal() ? 'Sí' : 'No (el micrófono directo falla desde archivos locales)'}</strong>`,
+          `Dentro de iframe/vista previa: <strong>${window.self !== window.top ? 'Sí (puede bloquear micrófono)' : 'No'}</strong>`,
+          `API getUserMedia: <strong>${navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? 'Disponible' : 'No disponible'}</strong>`,
+          `API MediaRecorder: <strong>${typeof MediaRecorder !== 'undefined' ? 'Disponible' : 'No disponible'}</strong>`,
+          `Estado permiso micrófono: <strong>${Utils.escapeHtml(permState)}</strong>`,
+          `Último error al grabar: <strong>${Utils.escapeHtml(this.lastError || 'ninguno')}</strong>`
+        ];
+        out.innerHTML = lines.join('<br>');
+      },
+
+      getAudioDurationFromBlob(blob) {
+        return new Promise((resolve) => {
+          try {
+            const url = URL.createObjectURL(blob);
+            const audio = new Audio();
+            audio.preload = 'metadata';
+            audio.onloadedmetadata = () => {
+              const dur = isFinite(audio.duration) && audio.duration > 0 ? Math.round(audio.duration) : 1;
+              URL.revokeObjectURL(url);
+              resolve(dur);
+            };
+            audio.onerror = () => {
+              URL.revokeObjectURL(url);
+              resolve(1);
+            };
+            audio.src = url;
+          } catch {
+            resolve(1);
+          }
+        });
+      },
+
+      async importExternalAudio(event) {
+        const file = event.target.files?.[0];
+        event.target.value = '';
+        if (!file) return;
+        const courseId = document.getElementById('rec-course-select').value || State.activeCourseId;
+        if (!courseId) {
+          UI.toast('Crea o selecciona un curso antes de guardar el audio');
+          return;
+        }
+        try {
+          UI.toast('Guardando audio en el curso...');
+          this.currentCourseId = courseId;
+          const course = App.getCourseById(courseId);
+          const inputTitle = document.getElementById('rec-session-title').value.trim();
+          this.currentTitle = inputTitle || `${course ? course.name : 'Clase'} — ${Utils.formatDateTime(Date.now())}`;
+          const dur = await this.getAudioDurationFromBlob(file);
+          await this.persistRecordedBlob(file, file.type || 'audio/mp4', dur, 'completed');
+          App.navigate('sessions');
+        } catch (err) {
+          console.error(err);
+          UI.toast('No se pudo guardar el archivo de audio: ' + err.message, 4500);
+        }
+      },
+
+      setContinueSession(sessionId) {
+        const s = State.sessions.find(x => x.id === sessionId);
+        if (!s) return;
+        this.continueSessionId = sessionId;
+        App.setActiveCourse(s.courseId);
+        document.getElementById('rec-session-title').value = s.title;
+        document.getElementById('rec-continuing-text').textContent = `Continuando sesión: "${s.title}"`;
+        document.getElementById('rec-continuing-banner').classList.remove('hidden');
+        App.navigate('recorder');
+        UI.toast('Pulsa el botón rojo para continuar grabando esta sesión');
+      },
+
+      clearContinueTarget() {
+        this.continueSessionId = null;
+        document.getElementById('rec-continuing-banner').classList.add('hidden');
+      },
+
+      getCurrentElapsedSec() {
+        if (!this.isRecording) return 0;
+        if (this.isPaused) return Math.floor(this.elapsedBeforePause / 1000);
+        return Math.floor((this.elapsedBeforePause + (Date.now() - this.startTime)) / 1000);
+      },
+
+      isHttpsOrLocal() {
+        return location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      },
+
+      showRecError(msg) {
+        this.lastError = msg;
+        const warnBox = document.getElementById('rec-env-warning');
+        warnBox.innerHTML = `<strong>No se pudo grabar:</strong> ${Utils.escapeHtml(msg)}`;
+        warnBox.classList.remove('hidden');
+        try { warnBox.scrollIntoView({ block: 'center' }); } catch {}
+        UI.toast('No se pudo iniciar la grabación. Lee el aviso de arriba.', 4500);
+      },
+
+      describeMicError(err) {
+        const name = (err && err.name) || 'Error';
+        const detail = ` (${name}${err && err.message ? ': ' + err.message : ''})`;
+        if (name === 'NotAllowedError' || name === 'SecurityError') {
+          if (!this.isHttpsOrLocal()) {
+            return 'La app está abierta como archivo del móvil (' + location.protocol + '). Chrome no deja usar el micrófono así, aunque el permiso esté activado. Sube el archivo a una web https (por ejemplo GitHub Pages) y ábrela desde Chrome, o usa el botón "🎙 Grabadora del móvil".' + detail;
+          }
+          if (window.self !== window.top) {
+            return 'La app está dentro de otra página o aplicación, que bloquea el micrófono. Ábrela directamente en Chrome con su enlace https, o usa "🎙 Grabadora del móvil".' + detail;
+          }
+          return 'El micrófono está bloqueado. En Chrome pulsa el candado de la barra de direcciones, Permisos, Micrófono, Permitir. Si sigue igual, ve a Ajustes del móvil, Aplicaciones, Chrome, Permisos, Micrófono y elige "Permitir solo mientras la app esté en uso".' + detail;
+        }
+        if (name === 'NotReadableError' || name === 'AbortError') {
+          return 'El micrófono está ocupado por otra aplicación (llamada, grabadora de voz o asistente). Ciérrala e inténtalo de nuevo.' + detail;
+        }
+        if (name === 'NotFoundError' || name === 'OverconstrainedError') {
+          return 'No se detectó ningún micrófono disponible.' + detail;
+        }
+        return 'El navegador no pudo iniciar la grabación.' + detail;
+      },
+
+      releaseStream() {
+        if (this.meterRaf) cancelAnimationFrame(this.meterRaf);
+        if (this.stream) {
+          this.stream.getTracks().forEach(t => t.stop());
+          this.stream = null;
+        }
+        if (this.audioCtx) {
+          this.audioCtx.close().catch(() => {});
+          this.audioCtx = null;
+        }
+      },
+
+      async requestWakeLock() {
+        try {
+          if ('wakeLock' in navigator) this.wakeLock = await navigator.wakeLock.request('screen');
+        } catch { /* opcional */ }
+      },
+
+      releaseWakeLock() {
+        try { if (this.wakeLock) this.wakeLock.release(); } catch { /* opcional */ }
+        this.wakeLock = null;
+      },
+
+      async start() {
+        if (this.isRecording || this.starting) return;
+        const courseId = document.getElementById('rec-course-select').value || State.activeCourseId;
+        if (!courseId) {
+          UI.toast('Crea o selecciona un curso antes de grabar');
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          this.checkEnvironment();
+          this.showRecError('Este navegador no permite grabar directamente en esta página. Usa "🎙 Grabadora del móvil" o abre la app desde un enlace https.');
+          return;
+        }
+
+        this.starting = true;
+        try {
+          // 1. Micrófono: primero con filtros de voz; si el dispositivo los rechaza, sin filtros
+          try {
+            this.stream = await navigator.mediaDevices.getUserMedia({
+              audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+            });
+          } catch (firstErr) {
+            if (firstErr && (firstErr.name === 'NotAllowedError' || firstErr.name === 'SecurityError')) throw firstErr;
+            this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          }
+
+          this.chunks = [];
+          this.draftSeq = 0;
+          await this.clearDraft();
+          document.getElementById('recovery-banner').classList.add('hidden');
+          this.currentCourseId = courseId;
+          const course = App.getCourseById(courseId);
+          const inputTitle = document.getElementById('rec-session-title').value.trim();
+          this.currentTitle = inputTitle || `${course ? course.name : 'Clase'} — ${Utils.formatDateTime(Date.now())}`;
+
+          // 2. Grabador: si una configuración falla en este móvil, se prueba la siguiente
+          const mime = this.getSupportedMimeType();
+          const attempts = [
+            { options: mime ? { mimeType: mime } : {}, slice: 5000 },
+            { options: {}, slice: 5000 },
+            { options: {}, slice: 0 }
+          ];
+          let started = false;
+          let lastErr = null;
+          for (const a of attempts) {
+            try {
+              const rec = new MediaRecorder(this.stream, a.options);
+              rec.ondataavailable = (e) => {
+                if (e.data && e.data.size > 0) {
+                  this.chunks.push(e.data);
+                  this.saveRecoveryChunk(e.data);
+                }
+              };
+              rec.onerror = (e) => {
+                console.error('MediaRecorder error:', e);
+                if (this.isRecording) {
+                  UI.toast('Error durante la grabación. Guardando lo registrado...', 4000);
+                  this.finishRecording('interrupted');
+                }
+              };
+              this.mimeType = a.options.mimeType || rec.mimeType || '';
+              this.mediaRecorder = rec;
+              if (a.slice) rec.start(a.slice); else rec.start();
+              started = true;
+              break;
+            } catch (e) {
+              lastErr = e;
+            }
+          }
+          if (!started) throw lastErr || new Error('MediaRecorder no pudo iniciar');
+
+          this.isRecording = true;
+          this.isPaused = false;
+          this.elapsedBeforePause = 0;
+          this.startTime = Date.now();
+
+          // Si el micrófono se corta (llamada, otra app), se guarda lo grabado
+          const track = this.stream.getAudioTracks()[0];
+          if (track) {
+            track.onended = () => {
+              if (this.isRecording) {
+                UI.toast('El micrófono se cortó. Guardando lo grabado...', 4000);
+                this.finishRecording('interrupted');
+              }
+            };
+          }
+
+          this.startMeter();
+          this.requestWakeLock();
+          this.updateUI();
+          this.checkEnvironment();
+
+          this.timerInterval = setInterval(() => {
+            const txt = Utils.formatDuration(this.getCurrentElapsedSec());
+            document.getElementById('rec-timer').textContent = txt;
+            document.getElementById('live-rec-timer').textContent = txt;
+          }, 500);
+
+          UI.toast('Grabación iniciada');
+        } catch (err) {
+          console.error(err);
+          this.releaseStream();
+          this.mediaRecorder = null;
+          this.isRecording = false;
+          this.showRecError(this.describeMicError(err));
+        } finally {
+          this.starting = false;
+        }
+      },
+
+      togglePause() {
+        if (!this.isRecording || !this.mediaRecorder) return;
+        if (!this.isPaused) {
+          if (this.mediaRecorder.state === 'recording' && this.mediaRecorder.pause) {
+            this.mediaRecorder.pause();
+            this.elapsedBeforePause += (Date.now() - this.startTime);
+            this.isPaused = true;
+            UI.toast('Grabación en pausa');
+          } else {
+            UI.toast('Tu navegador no soporta pausa directa; usa "Interrumpir" para continuar después.', 3500);
+          }
+        } else {
+          if (this.mediaRecorder.state === 'paused' && this.mediaRecorder.resume) {
+            this.mediaRecorder.resume();
+            this.startTime = Date.now();
+            this.isPaused = false;
+            UI.toast('Grabación reanudada');
+          }
+        }
+        this.updateUI();
+      },
+
+      async interruptAndKeepOpen() {
+        await this.finishRecording('interrupted');
+      },
+
+      async stopAndSave() {
+        await this.finishRecording('completed');
+      },
+
+      finishRecording(finalStatus) {
+        if (!this.isRecording || !this.mediaRecorder || this.finishing) return Promise.resolve();
+        this.finishing = true;
+
+        return new Promise((resolve) => {
+          const totalSec = this.getCurrentElapsedSec();
+          let handled = false;
+          const handler = async () => {
+            if (handled) return;
+            handled = true;
+            try {
+              const finalMime = this.mimeType || this.mediaRecorder.mimeType || 'audio/webm';
+              const blob = new Blob(this.chunks, { type: finalMime });
+              if (blob.size === 0) {
+                UI.toast('No se registró audio. Revisa el micrófono e inténtalo de nuevo.', 4500);
+              } else {
+                await this.persistRecordedBlob(blob, finalMime, totalSec, finalStatus);
+              }
+              await this.clearDraft();
+            } catch (err) {
+              console.error(err);
+              UI.toast('Error al guardar la grabación: ' + err.message, 4500);
+            } finally {
+              this.cleanup();
+              resolve();
+            }
+          };
+          this.mediaRecorder.onstop = handler;
+
+          try {
+            if (this.mediaRecorder.state !== 'inactive') {
+              this.mediaRecorder.stop();
+            } else {
+              handler();
+            }
+          } catch {
+            handler();
+          }
+        });
+      },
+
+      async persistRecordedBlob(blob, mimeType, durationSec, status) {
+        const now = Date.now();
+        let session;
+
+        if (this.continueSessionId) {
+          session = State.sessions.find(s => s.id === this.continueSessionId);
+        }
+
+        if (!session) {
+          session = {
+            id: Utils.uid('sess'),
+            courseId: this.currentCourseId,
+            title: this.currentTitle,
+            status,
+            createdAt: now,
+            updatedAt: now,
+            deletedAt: null
+          };
+        } else {
+          session.status = status;
+          session.updatedAt = now;
+        }
+
+        const existingSegs = State.audioSegments.filter(a => a.sessionId === session.id);
+        const segment = {
+          id: Utils.uid('seg'),
+          sessionId: session.id,
+          courseId: session.courseId,
+          segmentIndex: existingSegs.length + 1,
+          mimeType,
+          durationSec: Math.max(1, durationSec),
+          size: blob.size,
+          blob,
+          createdAt: now
+        };
+
+        await DB.put('sessions', session);
+        await DB.put('audioSegments', segment);
+        await App.reloadAll();
+
+        document.getElementById('rec-session-title').value = '';
+        this.clearContinueTarget();
+        App.renderHome();
+        SessionsUI.render();
+        NotesUI.refreshSessionDropdown();
+
+        UI.toast(status === 'interrupted'
+          ? 'Sesión guardada como interrumpida. Puedes continuarla cuando quieras.'
+          : 'Grabación guardada correctamente', 3500);
+      },
+
+      /* Respaldo incremental: cada trozo de 5 s se guarda aparte (no se reescribe todo el audio) */
+      async saveRecoveryChunk(data) {
+        if (!this.isRecording) return;
+        try {
+          this.draftSeq += 1;
+          const key = 'active_recording_chunk_' + String(this.draftSeq).padStart(6, '0');
+          await DB.put('drafts', { key, blob: data });
+          await DB.put('drafts', {
+            key: 'active_recording',
+            courseId: this.currentCourseId,
+            title: this.currentTitle,
+            continueSessionId: this.continueSessionId,
+            mimeType: this.mimeType || 'audio/webm',
+            durationSec: this.getCurrentElapsedSec(),
+            chunks: this.draftSeq,
+            updatedAt: Date.now()
+          });
+        } catch {
+          /* Evitar interrumpir la grabación si falla un guardado intermedio */
+        }
+      },
+
+      async clearDraft() {
+        try {
+          const keys = await DB.tx('drafts', 'readonly', store => store.getAllKeys());
+          const mine = (keys || []).filter(k => k === 'active_recording' || String(k).startsWith('active_recording_chunk_'));
+          if (mine.length) {
+            await DB.tx('drafts', 'readwrite', store => { mine.forEach(k => store.delete(k)); });
+          }
+        } catch {
+          /* Sin borrador que limpiar */
+        }
+      },
+
+      async checkPendingDraft() {
+        const draft = await DB.get('drafts', 'active_recording');
+        if (draft && ((draft.blob && draft.blob.size > 0) || draft.chunks > 0)) {
+          document.getElementById('recovery-banner').classList.remove('hidden');
+        }
+      },
+
+      async recoverDraft() {
+        const draft = await DB.get('drafts', 'active_recording');
+        if (!draft) return;
+        let blob = draft.blob;
+        if (!blob) {
+          const all = await DB.getAll('drafts');
+          const parts = all
+            .filter(d => String(d.key).startsWith('active_recording_chunk_'))
+            .sort((a, b) => (a.key < b.key ? -1 : 1))
+            .map(d => d.blob);
+          blob = new Blob(parts, { type: draft.mimeType || 'audio/webm' });
+        }
+        document.getElementById('recovery-banner').classList.add('hidden');
+        if (!blob || blob.size === 0) {
+          await this.clearDraft();
+          UI.toast('El borrador estaba vacío');
+          return;
+        }
+        this.currentCourseId = draft.courseId || State.activeCourseId;
+        this.currentTitle = (draft.title || 'Grabación recuperada') + ' (Recuperada)';
+        this.continueSessionId = draft.continueSessionId || null;
+        await this.persistRecordedBlob(blob, draft.mimeType || 'audio/webm', draft.durationSec || 1, 'interrupted');
+        await this.clearDraft();
+        App.navigate('sessions');
+      },
+
+      async discardDraft() {
+        const ok = await UI.confirm('Descartar borrador', '¿Seguro que quieres descartar esta grabación recuperada?', 'Descartar');
+        if (!ok) return;
+        await this.clearDraft();
+        document.getElementById('recovery-banner').classList.add('hidden');
+        UI.toast('Borrador descartado');
+      },
+
+      startMeter() {
+        try {
+          const AudioContextCls = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextCls) return;
+          this.audioCtx = new AudioContextCls();
+          if (this.audioCtx.state === 'suspended') this.audioCtx.resume().catch(() => {});
+          const source = this.audioCtx.createMediaStreamSource(this.stream);
+          this.analyser = this.audioCtx.createAnalyser();
+          this.analyser.fftSize = 256;
+          source.connect(this.analyser);
+          const data = new Uint8Array(this.analyser.frequencyBinCount);
+          const bar = document.getElementById('rec-meter-bar');
+
+          const tick = () => {
+            if (!this.isRecording) return;
+            if (!this.isPaused && this.analyser) {
+              this.analyser.getByteFrequencyData(data);
+              let sum = 0;
+              for (let i = 0; i < data.length; i++) sum += data[i];
+              const avg = sum / data.length;
+              bar.style.width = Math.min(100, Math.round((avg / 128) * 100)) + '%';
+            } else {
+              bar.style.width = '0%';
+            }
+            this.meterRaf = requestAnimationFrame(tick);
+          };
+          tick();
+        } catch {
+          /* El medidor visual es opcional */
+        }
+      },
+
+      cleanup() {
+        this.isRecording = false;
+        this.isPaused = false;
+        this.finishing = false;
+        clearInterval(this.timerInterval);
+        this.releaseStream();
+        this.releaseWakeLock();
+        this.chunks = [];
+        this.draftSeq = 0;
+        document.getElementById('rec-timer').textContent = '00:00:00';
+        document.getElementById('rec-meter-bar').style.width = '0%';
+        this.updateUI();
+      },
+
+      updateUI() {
+        const bar = document.getElementById('live-rec-bar');
+        const statusPill = document.getElementById('rec-status-pill');
+        const idleCtrl = document.getElementById('rec-controls-idle');
+        const activeCtrl = document.getElementById('rec-controls-active');
+        const pauseBtn = document.getElementById('rec-btn-pause');
+        const miniPause = document.getElementById('live-rec-pause-btn');
+
+        if (this.isRecording) {
+          bar.classList.add('visible');
+          document.body.classList.add('has-live-rec');
+          idleCtrl.classList.add('hidden');
+          activeCtrl.classList.remove('hidden');
+
+          document.getElementById('live-rec-label').textContent =
+            (this.isPaused ? 'En pausa: ' : 'Grabando: ') + this.currentTitle;
+
+          if (this.isPaused) {
+            bar.classList.add('paused');
+            statusPill.className = 'recorder-status paused';
+            statusPill.textContent = 'En pausa';
+            pauseBtn.textContent = 'Reanudar';
+            miniPause.textContent = 'Reanudar';
+          } else {
+            bar.classList.remove('paused');
+            statusPill.className = 'recorder-status recording';
+            statusPill.textContent = '● Grabando en curso';
+            pauseBtn.textContent = 'Pausar';
+            miniPause.textContent = 'Pausar';
+          }
+        } else {
+          bar.classList.remove('visible', 'paused');
+          document.body.classList.remove('has-live-rec');
+          idleCtrl.classList.remove('hidden');
+          activeCtrl.classList.add('hidden');
+          statusPill.className = 'recorder-status';
+          statusPill.textContent = 'Lista para grabar';
+        }
+      }
+    };
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Recorder.isRecording) Recorder.requestWakeLock();
+    });
+
+    // Protección ante cierre accidental durante una grabación activa
+    window.addEventListener('beforeunload', (e) => {
+      if (Recorder.isRecording) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    /* ==========================================================================
+       8. MÓDULO DE APUNTES (AUTOGUARDADO, FORMATO, ASOCIACIÓN A AUDIO)
+       ========================================================================== */
+    const NotesUI = {
+      currentNote: null,
+      saveTimer: null,
+      previewMode: false,
+
+      init() {
+        const lastNoteId = Prefs.get('lastNoteId', null);
+        const existing = lastNoteId ? State.notes.find(n => n.id === lastNoteId && !n.deletedAt) : null;
+        if (existing) {
+          this.loadNote(existing.id);
+        } else {
+          this.newNote(false);
+        }
+        this.renderList();
+      },
+
+      switchTab(tab) {
+        document.getElementById('tab-notes-editor').classList.toggle('active', tab === 'editor');
+        document.getElementById('tab-notes-list').classList.toggle('active', tab === 'list');
+        document.getElementById('notes-panel-editor').classList.toggle('hidden', tab !== 'editor');
+        document.getElementById('notes-panel-list').classList.toggle('hidden', tab !== 'list');
+        if (tab === 'list') this.renderList();
+      },
+
+      newNoteAndOpen() {
+        this.newNote(true);
+        App.navigate('notes');
+      },
+
+      newNote(focus = true) {
+        this.currentNote = {
+          id: Utils.uid('note'),
+          courseId: State.activeCourseId || (App.getActiveCourses()[0]?.id || ''),
+          sessionId: '',
+          title: '',
+          topic: '',
+          content: '',
+          important: false,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          deletedAt: null,
+          isUnsavedNew: true
+        };
+        this.previewMode = false;
+        this.fillEditor();
+        this.switchTab('editor');
+        if (focus) setTimeout(() => document.getElementById('note-title').focus(), 60);
+      },
+
+      loadNote(noteId) {
+        const n = State.notes.find(x => x.id === noteId && !x.deletedAt);
+        if (!n) return;
+        this.currentNote = { ...n, isUnsavedNew: false };
+        Prefs.set('lastNoteId', n.id);
+        this.previewMode = false;
+        this.fillEditor();
+        this.switchTab('editor');
+      },
+
+      fillEditor() {
+        const n = this.currentNote;
+        if (!n) return;
+        App.syncAllSelectors();
+        document.getElementById('note-title').value = n.title || '';
+        document.getElementById('note-topic').value = n.topic || '';
+        document.getElementById('note-course').value = n.courseId || State.activeCourseId || '';
+        this.refreshSessionDropdown(n.sessionId || '');
+        document.getElementById('note-content').value = n.content || '';
+        document.getElementById('note-autosave-status').textContent = n.isUnsavedNew ? 'Nuevo apunte' : 'Guardado ✓';
+        this.updateImportantBtn();
+        this.applyPreviewState();
+      },
+
+      onCourseChange() {
+        this.refreshSessionDropdown('');
+        this.scheduleAutoSave();
+      },
+
+      refreshSessionDropdown(selectedSessionId = null) {
+        const sel = document.getElementById('note-session');
+        const courseId = document.getElementById('note-course').value || State.activeCourseId;
+        const currentVal = selectedSessionId !== null ? selectedSessionId : sel.value;
+        const sessions = State.sessions.filter(s => !s.deletedAt && (!courseId || s.courseId === courseId));
+        sel.innerHTML = '<option value="">Sin grabación asociada</option>' +
+          sessions.map(s => `<option value="${s.id}" ${s.id === currentVal ? 'selected' : ''}>🎙 ${Utils.escapeHtml(s.title)}</option>`).join('');
+      },
+
+      scheduleAutoSave() {
+        document.getElementById('note-autosave-status').textContent = 'Guardando...';
+        clearTimeout(this.saveTimer);
+        this.saveTimer = setTimeout(() => this.saveNow(), 380);
+      },
+
+      async saveNow() {
+        if (!this.currentNote) return;
+        const title = document.getElementById('note-title').value.trim();
+        const topic = document.getElementById('note-topic').value.trim();
+        const courseId = document.getElementById('note-course').value || State.activeCourseId;
+        const sessionId = document.getElementById('note-session').value || '';
+        const content = document.getElementById('note-content').value;
+
+        // No guardar notas completamente vacías si son nuevas
+        if (this.currentNote.isUnsavedNew && !title && !content.trim()) {
+          document.getElementById('note-autosave-status').textContent = 'Escribe para autoguardar';
+          return;
+        }
+
+        const record = {
+          id: this.currentNote.id,
+          courseId,
+          sessionId,
+          title: title || `Apunte ${Utils.formatDateTime(Date.now())}`,
+          topic,
+          content,
+          important: !!this.currentNote.important,
+          createdAt: this.currentNote.createdAt || Date.now(),
+          updatedAt: Date.now(),
+          deletedAt: null
+        };
+
+        await DB.put('notes', record);
+        this.currentNote = { ...record, isUnsavedNew: false };
+        Prefs.set('lastNoteId', record.id);
+        await App.reloadAll();
+        document.getElementById('note-autosave-status').textContent = 'Guardado ✓';
+        this.updateNotesBadge();
+        App.renderHome();
+      },
+
+      toggleImportant() {
+        if (!this.currentNote) return;
+        this.currentNote.important = !this.currentNote.important;
+        this.updateImportantBtn();
+        this.scheduleAutoSave();
+      },
+
+      updateImportantBtn() {
+        const btn = document.getElementById('btn-toggle-important');
+        if (this.currentNote?.important) {
+          btn.className = 'btn btn-sm btn-warning';
+          btn.textContent = '⭐ Importante';
+        } else {
+          btn.className = 'btn btn-sm btn-soft';
+          btn.textContent = '☆ Marcar';
+        }
+      },
+
+      togglePreview() {
+        this.previewMode = !this.previewMode;
+        this.applyPreviewState();
+      },
+
+      applyPreviewState() {
+        const ta = document.getElementById('note-content');
+        const box = document.getElementById('note-preview-box');
+        const tb = document.getElementById('note-toolbar');
+        const btn = document.getElementById('btn-toggle-preview');
+        if (this.previewMode) {
+          ta.classList.add('hidden');
+          tb.classList.add('hidden');
+          box.classList.remove('hidden');
+          box.innerHTML = Utils.renderMarkdown(ta.value);
+          btn.textContent = 'Editar';
+        } else {
+          ta.classList.remove('hidden');
+          tb.classList.remove('hidden');
+          box.classList.add('hidden');
+          btn.textContent = 'Vista lectura';
+        }
+      },
+
+      insertFormat(prefix, suffix = '') {
+        const ta = document.getElementById('note-content');
+        const start = ta.selectionStart || 0;
+        const end = ta.selectionEnd || 0;
+        const selected = ta.value.slice(start, end);
+        const needsNewline = start > 0 && ta.value[start - 1] !== '\n' ? '\n' : '';
+        const insertion = needsNewline + prefix + selected + suffix;
+        ta.value = ta.value.slice(0, start) + insertion + ta.value.slice(end);
+        const newPos = start + insertion.length;
+        ta.focus();
+        ta.setSelectionRange(newPos, newPos);
+        this.scheduleAutoSave();
+      },
+
+      insertTimestamp() {
+        const stamp = Recorder.isRecording
+          ? `[🎙 ${Utils.formatDuration(Recorder.getCurrentElapsedSec())}] `
+          : `[🕒 ${new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}] `;
+        this.insertFormat(stamp, '');
+      },
+
+      copyCurrentNote() {
+        const title = document.getElementById('note-title').value.trim();
+        const content = document.getElementById('note-content').value;
+        const full = (title ? `# ${title}\n\n` : '') + content;
+        if (!full.trim()) {
+          UI.toast('El apunte está vacío');
+          return;
+        }
+        const ok = Utils.copyText(full);
+        UI.toast(ok ? 'Apunte copiado al portapapeles' : 'No se pudo copiar automáticamente');
+      },
+
+      async deleteCurrentNote() {
+        if (!this.currentNote || this.currentNote.isUnsavedNew) {
+          this.newNote(false);
+          return;
+        }
+        const ok = await UI.confirm('Borrar apunte', '¿Mover este apunte a la papelera? Podrás recuperarlo desde Sesiones > Papelera.', 'Mover a papelera');
+        if (!ok) return;
+        const n = State.notes.find(x => x.id === this.currentNote.id);
+        if (n) {
+          n.deletedAt = Date.now();
+          await DB.put('notes', n);
+          await App.reloadAll();
+          UI.toast('Apunte movido a la papelera');
+          this.newNote(false);
+          this.renderList();
+        }
+      },
+
+      updateNotesBadge() {
+        const count = State.notes.filter(n => !n.deletedAt).length;
+        document.getElementById('notes-count-badge').textContent = count;
+      },
+
+      renderList() {
+        this.updateNotesBadge();
+        const courseFilter = document.getElementById('notes-filter-course')?.value || '';
+        const q = (document.getElementById('notes-search')?.value || '').trim().toLowerCase();
+
+        const notes = State.notes.filter(n => {
+          if (n.deletedAt) return false;
+          if (courseFilter && n.courseId !== courseFilter) return false;
+          if (!q) return true;
+          return (n.title || '').toLowerCase().includes(q) ||
+                 (n.topic || '').toLowerCase().includes(q) ||
+                 (n.content || '').toLowerCase().includes(q);
+        });
+
+        const container = document.getElementById('notes-list-container');
+        if (notes.length === 0) {
+          container.innerHTML = `<div class="empty-state">No hay apuntes que coincidan con el filtro.</div>`;
+          return;
+        }
+
+        container.innerHTML = notes.map(n => {
+          const c = App.getCourseById(n.courseId);
+          const snippet = (n.content || '').replace(/\s+/g, ' ').slice(0, 110);
+          return `
+            <div class="card" onclick="NotesUI.loadNote('${n.id}')" style="cursor:pointer;">
+              <div class="card-header">
+                <div style="min-width:0;">
+                  <h3 class="card-title">${n.important ? '⭐ ' : ''}${Utils.escapeHtml(n.title)}</h3>
+                  <div class="card-meta">
+                    ${Utils.escapeHtml(c ? c.name : 'Sin curso')}
+                    ${n.topic ? ' • ' + Utils.escapeHtml(n.topic) : ''}
+                    • ${Utils.formatDateTime(n.updatedAt)}
+                  </div>
+                </div>
+              </div>
+              <p style="font-size:13px; color:var(--text-muted); margin:4px 0 0;">${Utils.escapeHtml(snippet)}${snippet.length >= 110 ? '...' : ''}</p>
+            </div>
+          `;
+        }).join('');
+      }
+    };
+
+    /* ==========================================================================
+       9. MÓDULO DE SESIONES, REPRODUCTOR Y PAPELERA DE RECUPERACIÓN
+       ========================================================================== */
+    const SessionsUI = {
+      currentTab: 'active',
+
+      switchTab(tab) {
+        this.currentTab = tab;
+        document.getElementById('tab-sess-active').classList.toggle('active', tab === 'active');
+        document.getElementById('tab-sess-trash').classList.toggle('active', tab === 'trash');
+        document.getElementById('sessions-panel-active').classList.toggle('hidden', tab !== 'active');
+        document.getElementById('sessions-panel-trash').classList.toggle('hidden', tab !== 'trash');
+        this.render();
+      },
+
+      render() {
+        App.revokeTempUrls();
+        this.updateTrashCount();
+        if (this.currentTab === 'trash') {
+          this.renderTrash();
+          return;
+        }
+
+        const courseFilter = document.getElementById('sessions-filter-course')?.value || '';
+        const q = (document.getElementById('sessions-search')?.value || '').trim().toLowerCase();
+
+        const sessions = State.sessions.filter(s => {
+          if (s.deletedAt) return false;
+          if (courseFilter && s.courseId !== courseFilter) return false;
+          if (!q) return true;
+          const c = App.getCourseById(s.courseId);
+          return (s.title || '').toLowerCase().includes(q) ||
+                 (c?.name || '').toLowerCase().includes(q);
+        });
+
+        const container = document.getElementById('sessions-list');
+        if (sessions.length === 0) {
+          container.innerHTML = `<div class="empty-state">No hay sesiones grabadas todavía.</div>`;
+          return;
+        }
+
+        container.innerHTML = sessions.map(s => {
+          const c = App.getCourseById(s.courseId);
+          const segs = State.audioSegments.filter(a => a.sessionId === s.id);
+          const linkedNotes = State.notes.filter(n => !n.deletedAt && n.sessionId === s.id);
+          const totalSec = segs.reduce((acc, x) => acc + (x.durationSec || 0), 0);
+
+          const audioHtml = segs.map((seg, idx) => {
+            let url = '';
+            if (seg.blob) {
+              url = URL.createObjectURL(seg.blob);
+              State.objectUrls.push(url);
+            }
+            return `
+              <div class="audio-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <span style="font-size:12px; font-weight:700;">Parte ${idx + 1} • ${Utils.formatDuration(seg.durationSec)} (${Utils.formatBytes(seg.size)})</span>
+                  <button class="btn btn-sm btn-soft-primary" onclick="SessionsUI.downloadSegment('${seg.id}')">Descargar</button>
+                </div>
+                ${url ? `<audio controls preload="metadata" src="${url}"></audio>` : '<div class="card-meta">Audio no disponible</div>'}
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="card">
+              <div class="card-header">
+                <div style="min-width:0;">
+                  <h3 class="card-title">${Utils.escapeHtml(s.title)}</h3>
+                  <div class="card-meta">
+                    ${Utils.escapeHtml(c ? c.name : 'Sin curso')} • ${Utils.formatDateTime(s.createdAt)}
+                  </div>
+                </div>
+                <span class="badge ${s.status === 'interrupted' ? 'badge-warning' : 'badge-success'}">
+                  ${s.status === 'interrupted' ? 'Interrumpida' : Utils.formatDuration(totalSec)}
+                </span>
+              </div>
+
+              ${linkedNotes.length > 0 ? `
+                <div style="margin-bottom:8px; display:flex; gap:6px; flex-wrap:wrap;">
+                  ${linkedNotes.map(n => `<button class="badge badge-primary" style="border:none; cursor:pointer;" onclick="NotesUI.loadNote('${n.id}'); App.navigate('notes');">📝 ${Utils.escapeHtml(n.title)}</button>`).join('')}
+                </div>
+              ` : ''}
+
+              ${audioHtml}
+
+              <div class="btn-row" style="margin-top:10px;">
+                <button class="btn btn-sm btn-soft-primary" onclick="Recorder.setContinueSession('${s.id}')">+ Continuar grabando</button>
+                <button class="btn btn-sm btn-soft" onclick="SessionsUI.renameSession('${s.id}')">Renombrar</button>
+                <button class="btn btn-sm btn-soft-danger" onclick="SessionsUI.softDelete('${s.id}')">Borrar</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      },
+
+      async downloadSegment(segId) {
+        const seg = State.audioSegments.find(a => a.id === segId);
+        if (!seg || !seg.blob) return;
+        const sess = State.sessions.find(s => s.id === seg.sessionId);
+        const course = App.getCourseById(seg.courseId);
+        const base = `${Utils.safeFilename(course?.name || 'Curso')}_${Utils.safeFilename(sess?.title || 'Sesion')}_P${seg.segmentIndex}`;
+
+        /* MP4/M4A, OGG y WAV los admite Gemini Notebook: se descargan tal cual */
+        if (Utils.isNotebookAudio(seg.mimeType)) {
+          Utils.downloadBlob(seg.blob, `${base}.${Recorder.getExtensionFromMime(seg.mimeType)}`);
+          UI.toast('Descargando audio...');
+          return;
+        }
+
+        /* WebM no está en la lista de Gemini Notebook: se convierte a WAV */
+        if (this._converting) return UI.toast('Ya hay una conversión en curso, espera a que termine', 3500);
+        this._converting = true;
+        UI.toast('Convirtiendo a WAV para Gemini Notebook... puede tardar unos segundos', 6000);
+        try {
+          const wav = await Utils.blobToWav(seg.blob, seg.durationSec);
+          Utils.downloadBlob(wav, `${base}.wav`);
+          UI.toast(`Audio descargado en WAV (${Utils.formatBytes(wav.size)})`, 4000);
+        } catch (err) {
+          console.error(err);
+          const ok = await UI.confirm(
+            'No se pudo convertir a WAV',
+            'La conversión falló, normalmente por falta de memoria en grabaciones muy largas. Puedes descargar el original en .webm, pero Gemini Notebook no lo admite.',
+            'Descargar .webm',
+            false
+          );
+          if (ok) Utils.downloadBlob(seg.blob, `${base}.${Recorder.getExtensionFromMime(seg.mimeType)}`);
+        } finally {
+          this._converting = false;
+        }
+      },
+
+      async renameSession(sessionId) {
+        const s = State.sessions.find(x => x.id === sessionId);
+        if (!s) return;
+        const nextTitle = await UI.prompt('Renombrar sesión', s.title);
+        if (!nextTitle) return;
+        s.title = nextTitle;
+        s.updatedAt = Date.now();
+        await DB.put('sessions', s);
+        await App.reloadAll();
+        this.render();
+        UI.toast('Sesión renombrada');
+      },
+
+      async softDelete(sessionId) {
+        const s = State.sessions.find(x => x.id === sessionId);
+        if (!s) return;
+        const ok = await UI.confirm('Mover grabación a la papelera', `¿Mover "${s.title}" a la papelera? Podrás recuperarla después.`, 'Mover a papelera');
+        if (!ok) return;
+        s.deletedAt = Date.now();
+        await DB.put('sessions', s);
+        await App.reloadAll();
+        this.render();
+        App.renderHome();
+        UI.toast('Sesión movida a la papelera');
+      },
+
+      getTrashItems() {
+        const items = [];
+        State.courses.filter(x => x.deletedAt).forEach(x => items.push({ type: 'courses', label: 'Curso', name: x.name, id: x.id, deletedAt: x.deletedAt }));
+        State.sessions.filter(x => x.deletedAt).forEach(x => items.push({ type: 'sessions', label: 'Sesión/Audio', name: x.title, id: x.id, deletedAt: x.deletedAt }));
+        State.notes.filter(x => x.deletedAt).forEach(x => items.push({ type: 'notes', label: 'Apunte', name: x.title, id: x.id, deletedAt: x.deletedAt }));
+        State.attachments.filter(x => x.deletedAt).forEach(x => items.push({ type: 'attachments', label: 'Documento', name: x.name, id: x.id, deletedAt: x.deletedAt }));
+        return items.sort((a, b) => b.deletedAt - a.deletedAt);
+      },
+
+      updateTrashCount() {
+        document.getElementById('trash-count-badge').textContent = this.getTrashItems().length;
+      },
+
+      renderTrash() {
+        const items = this.getTrashItems();
+        const container = document.getElementById('trash-list');
+        if (items.length === 0) {
+          container.innerHTML = `<div class="empty-state">La papelera está vacía.</div>`;
+          return;
+        }
+        container.innerHTML = items.map(it => `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="badge">${it.label}</span>
+                <h3 class="card-title" style="margin-top:4px;">${Utils.escapeHtml(it.name)}</h3>
+                <div class="card-meta">Eliminado: ${Utils.formatDateTime(it.deletedAt)}</div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-sm btn-success" onclick="SessionsUI.restoreItem('${it.type}', '${it.id}')">Recuperar</button>
+              <button class="btn btn-sm btn-soft-danger" onclick="SessionsUI.deleteForever('${it.type}', '${it.id}')">Borrar definitivamente</button>
+            </div>
+          </div>
+        `).join('');
+      },
+
+      async restoreItem(storeName, id) {
+        const item = await DB.get(storeName, id);
+        if (!item) return;
+        item.deletedAt = null;
+        item.updatedAt = Date.now();
+        await DB.put(storeName, item);
+        await App.reloadAll();
+        App.syncAllSelectors();
+        this.render();
+        App.renderHome();
+        UI.toast('Elemento recuperado');
+      },
+
+      async deleteForever(storeName, id) {
+        const ok = await UI.confirm(
+          'Eliminar definitivamente',
+          'Esta acción borrará el elemento de forma permanente y no se podrá deshacer.',
+          'Eliminar para siempre',
+          true
+        );
+        if (!ok) return;
+        if (storeName === 'sessions') {
+          const segs = State.audioSegments.filter(a => a.sessionId === id);
+          for (const seg of segs) await DB.delete('audioSegments', seg.id);
+        }
+        await DB.delete(storeName, id);
+        await App.reloadAll();
+        this.render();
+        UI.toast('Eliminado definitivamente');
+      }
+    };
+
+    /* ==========================================================================
+       10. EXPORTACIÓN Y PREPARACIÓN PARA GOOGLE NOTEBOOKLM (GEMINI NOTEBOOK)
+       ========================================================================== */
+    const ExportUI = {
+      buildCoursePackageText(courseId, format = 'md') {
+        const c = App.getCourseById(courseId);
+        if (!c) return '';
+        const notes = State.notes.filter(n => !n.deletedAt && n.courseId === c.id)
+          .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        const sessions = State.sessions.filter(s => !s.deletedAt && s.courseId === c.id)
+          .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+        const lines = [];
+        if (format === 'md') {
+          lines.push(`# CURSO: ${c.name}`);
+          lines.push(`- **Centro de formación:** ${c.center || 'No especificado'}`);
+          lines.push(`- **Profesor:** ${c.teacher || 'No especificado'}`);
+          lines.push(`- **Fechas:** ${Utils.formatShortDate(c.startDate)} a ${Utils.formatShortDate(c.endDate)}`);
+          lines.push(`- **Exportado el:** ${Utils.formatDateTime(Date.now())}`);
+          if (c.description) lines.push(`\n## Descripción\n${c.description}`);
+          if (c.materials && c.materials.length) {
+            lines.push(`\n## Material complementario`);
+            c.materials.forEach(m => lines.push(`- ${m.title}${m.url ? ' (' + m.url + ')' : ''}`));
+          }
+          lines.push(`\n## Sesiones grabadas (${sessions.length})`);
+          if (sessions.length === 0) lines.push(`_Sin grabaciones registradas._`);
+          sessions.forEach((s, i) => {
+            const segs = State.audioSegments.filter(a => a.sessionId === s.id);
+            const dur = segs.reduce((acc, x) => acc + (x.durationSec || 0), 0);
+            lines.push(`${i + 1}. **${s.title}** — ${Utils.formatDateTime(s.createdAt)} (${Utils.formatDuration(dur)}, ${segs.length} parte/s)`);
+          });
+          lines.push(`\n## Apuntes del curso (${notes.length})`);
+          if (notes.length === 0) lines.push(`_Sin apuntes registrados._`);
+          notes.forEach((n, i) => {
+            const sess = sessions.find(s => s.id === n.sessionId);
+            lines.push(`\n---`);
+            lines.push(`### ${i + 1}. ${n.important ? '[IMPORTANTE] ' : ''}${n.title}`);
+            lines.push(`*Apartado:* ${n.topic || 'General'} | *Fecha:* ${Utils.formatDateTime(n.updatedAt)}${sess ? ' | *Sesión:* ' + sess.title : ''}\n`);
+            lines.push(n.content || '');
+          });
+        } else {
+          lines.push(`CURSO: ${c.name}`);
+          lines.push(`Centro: ${c.center || 'No especificado'}`);
+          lines.push(`Profesor: ${c.teacher || 'No especificado'}`);
+          lines.push(`Fechas: ${Utils.formatShortDate(c.startDate)} - ${Utils.formatShortDate(c.endDate)}`);
+          lines.push(`==================================================\n`);
+          if (c.description) lines.push(`DESCRIPCIÓN:\n${c.description}\n`);
+          lines.push(`SESIONES GRABADAS (${sessions.length}):`);
+          sessions.forEach((s, i) => lines.push(`  ${i + 1}. ${s.title} (${Utils.formatDateTime(s.createdAt)})`));
+          lines.push(`\nAPUNTES (${notes.length}):`);
+          notes.forEach((n, i) => {
+            lines.push(`\n--------------------------------------------------`);
+            lines.push(`${i + 1}. ${n.important ? '[IMPORTANTE] ' : ''}${n.title}`);
+            lines.push(`Apartado: ${n.topic || 'General'} | Fecha: ${Utils.formatDateTime(n.updatedAt)}\n`);
+            lines.push(n.content || '');
+          });
+        }
+        return lines.join('\n');
+      },
+
+      renderCourseSummary() {
+        const courseId = document.getElementById('export-course-select')?.value || State.activeCourseId;
+        const c = App.getCourseById(courseId);
+        const sumEl = document.getElementById('export-course-summary');
+        const audEl = document.getElementById('export-audios-list');
+
+        if (!c) {
+          sumEl.textContent = 'Crea o selecciona un curso para preparar su exportación.';
+          audEl.innerHTML = '';
+          return;
+        }
+
+        const notes = State.notes.filter(n => !n.deletedAt && n.courseId === c.id);
+        const sessions = State.sessions.filter(s => !s.deletedAt && s.courseId === c.id);
+        const segs = State.audioSegments.filter(a => sessions.some(s => s.id === a.sessionId));
+
+        sumEl.innerHTML = `<strong>${Utils.escapeHtml(c.name)}</strong>: ${notes.length} apuntes, ${sessions.length} sesiones (${segs.length} archivos de audio).`;
+
+        if (segs.length === 0) {
+          audEl.innerHTML = '<div class="card-meta">Este curso todavía no tiene grabaciones de audio.</div>';
+        } else {
+          audEl.innerHTML = segs.map(seg => {
+            const s = sessions.find(x => x.id === seg.sessionId);
+            return `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px; background:var(--surface-alt); border-radius:8px; margin-bottom:6px;">
+                <div style="min-width:0;">
+                  <div style="font-size:13px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${Utils.escapeHtml(s?.title || 'Sesión')} (Parte ${seg.segmentIndex})</div>
+                  <div class="card-meta">${Utils.formatDuration(seg.durationSec)} • ${Utils.formatBytes(seg.size)}${Utils.isNotebookAudio(seg.mimeType) ? '' : ' • se descarga en WAV'}</div>
+                </div>
+                <button class="btn btn-sm btn-soft-primary" onclick="SessionsUI.downloadSegment('${seg.id}')">Descargar</button>
+              </div>
+            `;
+          }).join('');
+        }
+      },
+
+      downloadCourseMarkdown() {
+        const courseId = document.getElementById('export-course-select').value;
+        const c = App.getCourseById(courseId);
+        if (!c) return UI.toast('Selecciona un curso');
+        const md = this.buildCoursePackageText(courseId, 'md');
+        Utils.downloadBlob(new Blob([md], { type: 'text/markdown;charset=utf-8' }), `${Utils.safeFilename(c.name)}_NotebookLM.md`);
+        UI.toast('Paquete Markdown descargado');
+      },
+
+      downloadCourseTxt() {
+        const courseId = document.getElementById('export-course-select').value;
+        const c = App.getCourseById(courseId);
+        if (!c) return UI.toast('Selecciona un curso');
+        const txt = this.buildCoursePackageText(courseId, 'txt');
+        Utils.downloadBlob(new Blob([txt], { type: 'text/plain;charset=utf-8' }), `${Utils.safeFilename(c.name)}_NotebookLM.txt`);
+        UI.toast('Archivo TXT descargado');
+      },
+
+      copyCourseForNotebookLM() {
+        const courseId = document.getElementById('export-course-select').value;
+        if (!courseId) return UI.toast('Selecciona un curso');
+        const md = this.buildCoursePackageText(courseId, 'md');
+        const ok = Utils.copyText(md);
+        UI.toast(ok ? 'Curso completo copiado. Pégalo en NotebookLM como "Texto copiado".' : 'No se pudo copiar', 3500);
+      },
+
+      printCoursePDF() {
+        const courseId = document.getElementById('export-course-select').value;
+        const c = App.getCourseById(courseId);
+        if (!c) return UI.toast('Selecciona un curso');
+        const notes = State.notes.filter(n => !n.deletedAt && n.courseId === c.id);
+        const sessions = State.sessions.filter(s => !s.deletedAt && s.courseId === c.id);
+
+        const printArea = document.getElementById('print-area');
+        printArea.innerHTML = `
+          <h1>${Utils.escapeHtml(c.name)}</h1>
+          <div class="print-meta">
+            Centro: ${Utils.escapeHtml(c.center || '—')} | Profesor: ${Utils.escapeHtml(c.teacher || '—')}<br>
+            Fechas: ${Utils.formatShortDate(c.startDate)} a ${Utils.formatShortDate(c.endDate)} | Generado: ${Utils.formatDateTime(Date.now())}
+          </div>
+          ${c.description ? `<p>${Utils.escapeHtml(c.description)}</p>` : ''}
+          <h2>Sesiones registradas (${sessions.length})</h2>
+          <ul>${sessions.map(s => `<li><strong>${Utils.escapeHtml(s.title)}</strong> (${Utils.formatDateTime(s.createdAt)})</li>`).join('') || '<li>Sin sesiones</li>'}</ul>
+          <h2>Apuntes (${notes.length})</h2>
+          ${notes.map(n => `
+            <div class="print-note">
+              <strong>${n.important ? '⭐ ' : ''}${Utils.escapeHtml(n.title)}</strong>
+              <div class="print-meta">${Utils.escapeHtml(n.topic || 'General')} — ${Utils.formatDateTime(n.updatedAt)}</div>
+              <div>${Utils.renderMarkdown(n.content)}</div>
+            </div>
+          `).join('') || '<p>Sin apuntes.</p>'}
+        `;
+        UI.toast('En el diálogo de impresión, elige "Guardar como PDF"', 3500);
+        setTimeout(() => window.print(), 250);
+      },
+
+      exportSingleNote(ext) {
+        const title = document.getElementById('note-title').value.trim() || 'Apunte';
+        const content = document.getElementById('note-content').value;
+        const course = App.getCourseById(document.getElementById('note-course').value);
+        const text = ext === 'md'
+          ? `# ${title}\n*Curso:* ${course?.name || 'General'} | *Fecha:* ${Utils.formatDateTime(Date.now())}\n\n${content}`
+          : `${title}\nCurso: ${course?.name || 'General'}\nFecha: ${Utils.formatDateTime(Date.now())}\n\n${content}`;
+        const mime = ext === 'md' ? 'text/markdown;charset=utf-8' : 'text/plain;charset=utf-8';
+        Utils.downloadBlob(new Blob([text], { type: mime }), `${Utils.safeFilename(title)}.${ext}`);
+        UI.toast(`Apunte descargado (.${ext})`);
+      }
+    };
+
+    /* ==========================================================================
+       11. CONFIGURACIÓN Y COPIAS DE SEGURIDAD (EXPORTAR / IMPORTAR JSON)
+       ========================================================================== */
+    const SettingsUI = {
+      toggleTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          Prefs.set('theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          Prefs.set('theme', 'dark');
+        }
+        UI.toast(isDark ? 'Tema claro activado' : 'Modo oscuro activado');
+      },
+
+      async refreshStorageInfo() {
+        const el = document.getElementById('storage-stats');
+        const audioBytes = State.audioSegments.reduce((acc, a) => acc + (a.size || 0), 0);
+        const attBytes = State.attachments.reduce((acc, a) => acc + (a.size || 0), 0);
+        let quotaLine = '';
+        if (navigator.storage && navigator.storage.estimate) {
+          try {
+            const est = await navigator.storage.estimate();
+            quotaLine = `<br>Espacio del navegador: <strong>${Utils.formatBytes(est.usage || 0)}</strong> usados de ${Utils.formatBytes(est.quota || 0)}`;
+          } catch {}
+        }
+        el.innerHTML = `
+          Cursos: <strong>${State.courses.length}</strong> | Sesiones: <strong>${State.sessions.length}</strong> | Apuntes: <strong>${State.notes.length}</strong><br>
+          Audios guardados: <strong>${State.audioSegments.length}</strong> (${Utils.formatBytes(audioBytes)})<br>
+          Documentos adjuntos: <strong>${State.attachments.length}</strong> (${Utils.formatBytes(attBytes)})
+          ${quotaLine}
+        `;
+      },
+
+      async emptyTrashConfirm() {
+        const count = SessionsUI.getTrashItems().length;
+        if (count === 0) return UI.toast('La papelera ya está vacía');
+        const ok = await UI.confirm('Vaciar papelera', `¿Eliminar definitivamente los ${count} elementos de la papelera?`, 'Vaciar todo', true);
+        if (!ok) return;
+        for (const it of SessionsUI.getTrashItems()) {
+          if (it.type === 'sessions') {
+            const segs = State.audioSegments.filter(a => a.sessionId === it.id);
+            for (const s of segs) await DB.delete('audioSegments', s.id);
+          }
+          await DB.delete(it.type, it.id);
+        }
+        await App.reloadAll();
+        SessionsUI.render();
+        this.refreshStorageInfo();
+        UI.toast('Papelera vaciada');
+      }
+    };
+
+    const BackupUI = {
+      async exportBackup(includeBinaries = false) {
+        try {
+          UI.toast('Preparando copia de seguridad...', 2500);
+          const payload = {
+            app: 'CuadernoInteligenteRuben',
+            version: 1,
+            exportedAt: Date.now(),
+            includesBinaries: includeBinaries,
+            courses: State.courses,
+            sessions: State.sessions,
+            notes: State.notes,
+            audioSegments: [],
+            attachments: []
+          };
+
+          if (includeBinaries) {
+            for (const seg of State.audioSegments) {
+              const b64 = seg.blob ? await Utils.blobToBase64(seg.blob) : null;
+              payload.audioSegments.push({ ...seg, blob: null, blobBase64: b64 });
+            }
+            for (const att of State.attachments) {
+              const b64 = att.blob ? await Utils.blobToBase64(att.blob) : null;
+              payload.attachments.push({ ...att, blob: null, blobBase64: b64 });
+            }
+          }
+
+          const json = JSON.stringify(payload);
+          const dateTag = new Date().toISOString().slice(0, 10);
+          const suffix = includeBinaries ? 'COMPLETA' : 'DATOS';
+          Utils.downloadBlob(
+            new Blob([json], { type: 'application/json' }),
+            `Copia_Cuaderno_Ruben_${suffix}_${dateTag}.json`
+          );
+          UI.toast('Copia de seguridad descargada');
+        } catch (err) {
+          console.error(err);
+          UI.toast('Error al exportar copia: ' + err.message, 4500);
+        }
+      },
+
+      async importBackup(event) {
+        const file = event.target.files?.[0];
+        event.target.value = '';
+        if (!file) return;
+
+        try {
+          const text = await file.text();
+          const data = JSON.parse(text);
+          if (data.app !== 'CuadernoInteligenteRuben') {
+            UI.toast('El archivo seleccionado no es una copia válida de esta aplicación.', 4000);
+            return;
+          }
+
+          const ok = await UI.confirm(
+            'Restaurar copia de seguridad',
+            `Se importarán ${data.courses?.length || 0} cursos, ${data.notes?.length || 0} apuntes y ${data.audioSegments?.length || 0} audios. Los registros con el mismo ID se actualizarán.`,
+            'Importar ahora',
+            false
+          );
+          if (!ok) return;
+
+          for (const c of (data.courses || [])) await DB.put('courses', c);
+          for (const s of (data.sessions || [])) await DB.put('sessions', s);
+          for (const n of (data.notes || [])) await DB.put('notes', n);
+
+          for (const seg of (data.audioSegments || [])) {
+            if (seg.blobBase64) {
+              const blob = Utils.base64ToBlob(seg.blobBase64, seg.mimeType || 'audio/webm');
+              const clean = { ...seg, blob };
+              delete clean.blobBase64;
+              await DB.put('audioSegments', clean);
+            }
+          }
+          for (const att of (data.attachments || [])) {
+            if (att.blobBase64) {
+              const blob = Utils.base64ToBlob(att.blobBase64, att.type || 'application/octet-stream');
+              const clean = { ...att, blob };
+              delete clean.blobBase64;
+              await DB.put('attachments', clean);
+            }
+          }
+
+          await App.reloadAll();
+          App.syncAllSelectors();
+          App.renderHome();
+          CoursesUI.render();
+          NotesUI.renderList();
+          SessionsUI.render();
+          SettingsUI.refreshStorageInfo();
+          UI.toast('Copia de seguridad restaurada con éxito', 3500);
+        } catch (err) {
+          console.error(err);
+          UI.toast('No se pudo leer el archivo de copia: ' + err.message, 4500);
+        }
+      }
+    };
+
+    /* ==========================================================================
+       ARRANQUE DE LA APLICACIÓN
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      App.init();
+    });
+  </script>
+</body>
+</html>
